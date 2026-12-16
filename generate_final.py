@@ -1,29 +1,30 @@
 """
 Final Production Generator & Multi-Decoder Stress-Test Suite for the Human Touch
-(https://humantouch.media.mit.edu) Graphic-Design Thumbprint QR Codes.
+(https://humantouch.media.mit.edu) Organic Graphic-Design Thumbprint QR Codes.
 
-Follows the research trail in research.md and eliminates the quiet-zone box gap:
+Follows the research trail in research.md:
   - Uses Russ Cox's exact GF(2) Reed-Solomon QArt algorithm (0 corrupted EC bytes,
     100% strict ISO/IEC 18004 compliance via Alphanumeric URL + '#' + Numeric fragment)
-  - Crafts an unmistakable, bold 1-bit pixel-art graphic-design thumbprint matching
-    example.png's exact cobalt blue (#1A6DFF) and crisp white (#FFFFFF) palette
-  - Produces TWO gap-free designs (each in White-on-Blue and Blue-on-White, PNG + SVG):
+  - Synthesizes an unmistakable, tactile 1-bit pixel-art thumbprint matching
+    example.png's organic irregularity (natural ridge wobble, 1-2 px ink-pressure
+    width variation, organic micro-breaks/pores, and stepped pixel-edge roughness)
+    so the QR boundary disappears seamlessly into the thumbprint
+  - Produces TWO gap-free designs (each in White-on-#1A6DFF and #1A6DFF-on-White, PNG + SVG):
       1. thumbprint_qr_poster.{png,svg} (+ _blue_on_white):
-         Full 80x112 oval thumbprint (exact 1:1.40 proportion of example.png) with an
-         embedded Version 9 (53x53) QArt core whose quiet zone is COMPLETELY ABSORBED
-         into the continuous thumbprint ridges (qz=0 along all 4 data borders, keeping
-         only a crisp local 2-module breathing halo around the 3 corner 7x7 finder eyes).
+         Full 80x112 organic oval thumbprint (exact 1:1.40 proportion of example.png)
+         with an embedded Version 9 (53x53) QArt core whose quiet zone is completely
+         absorbed into the ridges (qz=0 on all 4 data borders, local 2-mod halo around
+         the three 7x7 corner finder eyes).
       2. thumbprint_qr_standalone.{png,svg} (+ _blue_on_white):
          Pure standalone Version 11 (61x61) strict-ISO QArt QR code where the 3 corner
-         finder patterns frame a clean oval thumbprint with infinite quiet zone.
+         finder patterns frame an organic oval thumbprint with infinite quiet zone.
   - Verifies exact zero-error Reed-Solomon syndromes, PNG + rasterized SVG decoding,
     and a 12-condition real-world camera stress test across zxing-cpp (local & global
-    binarizers), OpenCV QRCodeDetector, and jsQR (if available).
+    binarizers), OpenCV QRCodeDetector, and jsQR.
 """
 
 from __future__ import annotations
 
-import json
 import subprocess
 from pathlib import Path
 
@@ -52,23 +53,20 @@ def dist_to_segment(
     return np.hypot(x - (x0 + t * vx), y - (y0 + t * vy))
 
 
-def prune_tiny_components(mat: np.ndarray, min_pixels: int = 5) -> np.ndarray:
-    """Remove tiny disconnected foreground stubs (< min_pixels) on decorative outer ridges."""
-    num_labels, labels, stats, _ = cv2.connectedComponentsWithStats(mat, connectivity=4)
-    out = mat.copy()
-    for lbl in range(1, num_labels):
-        if stats[lbl, cv2.CC_STAT_AREA] < min_pixels:
-            out[labels == lbl] = 0
-    return out
+def smooth_noise(h: int, w: int, sigma: float, rng: np.random.Generator) -> np.ndarray:
+    n = rng.normal(0.0, 1.0, (h, w)).astype(np.float64)
+    k = int(max(3, round(sigma * 6))) | 1
+    s = cv2.GaussianBlur(n, (k, k), sigma)
+    return s / (np.std(s) + 1e-8)
 
 
 def apply_local_finder_halos(
     canvas: np.ndarray, qr_r0: int, qr_c0: int, qr_n: int, halo: int = 2
 ) -> None:
     """
-    Absorbed Quiet Zone hack: clear ONLY a clean local separator halo directly
+    Absorbed Quiet Zone: clear ONLY a clean local separator halo directly
     outside the three 7x7 corner finder patterns (TL, TR, BL) while letting
-    thumbprint ridges flow seamlessly (qz=0) across all four data borders.
+    organic thumbprint ridges flow seamlessly (qz=0) across all 4 data borders.
     """
     h, w = canvas.shape
     finders = [
@@ -87,60 +85,65 @@ def apply_local_finder_halos(
                     canvas[r, c] = 0
 
 
-def clean_outer_stubs_outside_qr(
-    canvas: np.ndarray, qr_r0: int, qr_c0: int, qr_n: int, min_outer_area: int = 5
-) -> np.ndarray:
-    """Prune tiny isolated 1-4 px specks strictly outside the QR matrix (never touches QR modules)."""
-    h, w = canvas.shape
-    in_qr = np.zeros((h, w), dtype=bool)
-    in_qr[qr_r0:qr_r0 + qr_n, qr_c0:qr_c0 + qr_n] = True
-    num_lbl, labels, stats, _ = cv2.connectedComponentsWithStats(canvas, connectivity=4)
-    out = canvas.copy()
-    for lbl in range(1, num_lbl):
-        if stats[lbl, cv2.CC_STAT_AREA] < min_outer_area:
-            comp = labels == lbl
-            if not np.any(comp & in_qr):
-                out[comp] = 0
-    return out
-
-
-def build_thumbprint_field(
+def build_organic_thumbprint_field(
     h: int,
     w: int,
-    wavelength: float = 4.15,
+    wavelength: float = 3.95,
     phase_offset: float = 0.0,
-    shift_x: float = 0.0,
     shift_y: float = 0.0,
-    oval_rx_frac: float = 0.485,
-    oval_ry_frac: float = 0.492,
+    oval_rx_frac: float = 0.484,
+    oval_ry_frac: float = 0.490,
     super_n: float = 2.08,
-    add_breaks: bool = True,
-) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    wobble_amp: float = 0.80,
+    pressure_amp: float = 0.25,
+    grain_amp: float = 0.34,
+    edge_jitter: float = 0.11,
+    duty: float = 0.065,
+    seed: int = 19,
+) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
     """
-    Generate the iconic curved J-loop graphic-design thumbprint field:
-      - Sweeping dome arches across the top crown
-      - Graceful curved J-hook loop core in the center (zero pinwheel artifacts)
-      - Smooth curving base arches hugging the bottom pad of the thumb
-      - Clean natural fingertip oval silhouette matching example.png's 1:1.40 proportion
+    Generate an organic, tactile 1-bit graphic-design thumbprint field matching
+    example.png's natural hand-printed pixel irregularity:
+      - Multi-scale smooth ridge-path wobble (organic human skin flow)
+      - Balanced fingertip oval silhouette with gentle organic ink-edge roll-off
+      - Medium-scale ink-pressure modulation (ridges vary organically 1px..2px)
+      - Localized organic sweat-pore micro-breaks (no sterile geometric gaps)
+      - Calibrated 1-bit pixel-edge roughness so outer ridges visually match
+        the natural ~14% GF(2) QArt edge texture inside the QR matrix!
+
+    Returns:
+      outer_bin: (h, w) uint8 {0, 1} full-texture binary grid for decorative outer ridges
+      qr_target: (h, w) uint8 {0, 1} organic target for QArt solver
+      strength_field: (h, w) float32 in [-1, 1] continuous ridge/valley core strength
+      inside_oval: (h, w) bool oval silhouette mask
     """
+    rng = np.random.default_rng(seed)
     yy, xx = np.mgrid[0:h, 0:w].astype(np.float64)
     cy = (h - 1) * 0.495 + shift_y
-    cx = (w - 1) * 0.500 + shift_x
+    cx = (w - 1) * 0.500
 
+    # Balanced thumbprint oval contour with subtle organic edge roll-off (no lopsided dents!)
     nx = (xx - (w - 1) * 0.50) / (w * oval_rx_frac)
     ny = (yy - (h - 1) * 0.50) / (h * oval_ry_frac)
-    taper = 1.0 - 0.075 * np.clip(-ny, 0.0, 1.0) - 0.03 * np.clip(ny - 0.40, 0.0, 1.0)
+    taper = 1.0 - 0.070 * np.clip(-ny, 0.0, 1.0) - 0.030 * np.clip(ny - 0.40, 0.0, 1.0)
     r_oval = (np.abs(nx / taper) ** super_n + np.abs(ny) ** super_n) ** (1.0 / super_n)
-    inside_oval = r_oval <= 1.0
+    oval_wobble = 0.016 * smooth_noise(h, w, 5.5, rng) + 0.014 * smooth_noise(h, w, 2.0, rng)
+    r_eff = r_oval + oval_wobble
+    inside_oval = r_eff <= 1.0
 
-    dx = xx - cx
-    dy = yy - cy
+    # Multi-scale organic domain warp for human skin ridge curvature
+    wx_n = wobble_amp * (0.70 * smooth_noise(h, w, 6.5, rng) + 0.30 * smooth_noise(h, w, 2.5, rng))
+    wy_n = wobble_amp * (0.70 * smooth_noise(h, w, 6.5, rng) + 0.30 * smooth_noise(h, w, 2.5, rng))
+
+    dx = (xx - cx) + wx_n
+    dy = (yy - cy) + wy_n
     L = float(min(h, w))
 
     tilt = np.deg2rad(-5.5)
     ux = dx * np.cos(tilt) - dy * np.sin(tilt)
     uy = dx * np.sin(tilt) + dy * np.cos(tilt)
 
+    # Iconic curved J-loop thumbprint spine
     ts = np.linspace(0.0, 1.0, 28)
     px_pts = L * (0.04 - 0.06 * ts - 0.16 * (ts ** 2.3))
     py_pts = L * (-0.17 + 0.44 * ts)
@@ -155,34 +158,38 @@ def build_thumbprint_field(
         x1, y1 = px_pts[i + 1] * 1.10, py_pts[i + 1] * 0.92
         d = np.minimum(d, dist_to_segment(wx, wy, x0, y0, x1, y1))
 
-    d = d + 0.24 * np.sin(0.095 * uy + 0.05 * ux)
-
+    # Subtle local wavelength & ridge-spacing drift
+    d = d + 0.34 * smooth_noise(h, w, 4.5, rng)
     phase = 2.0 * np.pi * d / wavelength + phase_offset
-    ridge_field = np.cos(phase)
+    clean_cos = np.cos(phase)
 
-    if add_breaks:
-        ang = np.arctan2(uy, ux)
-        ring_idx = np.floor((d + wavelength * phase_offset / (2.0 * np.pi)) / wavelength)
-        gap_mask = np.zeros((h, w), dtype=bool)
-        break_specs = [
-            (2,  0.65, 0.24),
-            (3, -1.95, 0.22),
-            (4,  2.20, 0.18),
-            (5, -0.55, 0.17),
-            (6,  1.35, 0.16),
-            (7, -2.50, 0.15),
-            (8,  0.25, 0.14),
-            (9,  2.80, 0.13),
-            (10, -1.10, 0.13),
-            (11,  1.90, 0.12),
-        ]
-        for r_i, a0, hw in break_specs:
-            da = np.abs(np.arctan2(np.sin(ang - a0), np.cos(ang - a0)))
-            gap_mask |= (ring_idx == r_i) & (da < hw) & (ridge_field > 0)
-        ridge_field = np.where(gap_mask, -0.85, ridge_field)
+    # 1. Smooth ink-pressure modulation + natural fingertip rim roll-off
+    pressure = pressure_amp * smooth_noise(h, w, 5.0, rng)
+    rim_fade = -0.22 * np.clip((r_eff - 0.85) / 0.17, 0.0, 1.0)
 
-    target = ((ridge_field >= 0.0) & inside_oval).astype(np.uint8)
-    return target, ridge_field.astype(np.float32), inside_oval
+    # 2. Localized organic sweat pores / micro-breaks along ridges
+    pore_noise = smooth_noise(h, w, 1.35, rng)
+    pores = np.where(pore_noise < -1.32, (pore_noise + 1.32) * 0.68, 0.0)
+
+    base_organic = clean_cos + pressure + rim_fade + pores - duty
+
+    # 3. Fine 1-bit pixel halftone/edge roughness for decorative outer ridges so they
+    #    blend seamlessly with the ~14% GF(2) QArt ridge-edge texture inside the QR box!
+    fine_grain = grain_amp * rng.normal(0.0, 1.0, (h, w))
+    outer_organic = base_organic + fine_grain
+    outer_bin = ((outer_organic >= 0.0) & inside_oval).astype(np.uint8)
+
+    if edge_jitter > 0:
+        pad = np.pad(outer_bin, 1, constant_values=0)
+        nbr = pad[:-2, 1:-1] + pad[2:, 1:-1] + pad[1:-1, :-2] + pad[1:-1, 2:]
+        on_edge = inside_oval & (nbr >= 1) & (nbr <= 3)
+        flip = on_edge & (rng.random((h, w)) < edge_jitter)
+        outer_bin = np.where(flip, 1 - outer_bin, outer_bin).astype(np.uint8)
+
+    qr_target = ((base_organic >= 0.0) & inside_oval).astype(np.uint8)
+    strength_field = np.clip(base_organic, -1.0, 1.0).astype(np.float32)
+
+    return outer_bin, qr_target, strength_field, inside_oval
 
 
 def compute_priority(
@@ -214,7 +221,7 @@ def compute_priority(
     ], dtype=np.float64) / 16.0
     spatial = np.tile(bayer4, (h // 4 + 1, w // 4 + 1))[:h, :w]
 
-    prio = (0.60 * strength + 0.40 * same4) * 14.0 + spatial * 3.2 + rng.random((h, w)) * 0.4
+    prio = (0.62 * strength + 0.38 * same4) * 14.0 + spatial * 3.2 + rng.random((h, w)) * 0.4
     if boost is not None:
         prio = prio + boost
 
@@ -247,7 +254,7 @@ def visual_defect_map(
     defect = np.zeros_like(strength)
     defect += (diff & (~inside_oval)).astype(np.float64) * 8.0
     defect += (diff & inside_oval).astype(np.float64) * (0.30 + 2.0 * (strength ** 1.4))
-    defect += (iso & diff).astype(np.float64) * 2.8
+    defect += (iso & diff).astype(np.float64) * 2.2
 
     total_cw = max(int(is_codeword.sum()), 1)
     score = 1.0 - (float(defect.sum()) + 0.35 * float(align_mismatch)) / total_cw
@@ -292,7 +299,7 @@ def optimize_single_target(
 def render_png(
     grid: np.ndarray,
     out_path: Path,
-    scale: int = 16,
+    scale: int = 18,
     fg: tuple[int, int, int] = WHITE_RGB,
     bg: tuple[int, int, int] = BLUE_RGB,
 ) -> Image.Image:
@@ -310,7 +317,7 @@ def render_svg(
     out_path: Path,
     fg_hex: str = WHITE_HEX,
     bg_hex: str = BLUE_HEX,
-    module_px: int = 16,
+    module_px: int = 18,
 ) -> None:
     """Export crisp, seam-free vector SVG with merged horizontal-run path geometry."""
     h, w = grid.shape
@@ -452,7 +459,6 @@ def stress_test_image(im: Image.Image, png_path: Path, svg_path: Path, label: st
 
     js_ok = check_jsqr(png_path, invert=inverted)
 
-    # Also verify rasterized SVG decodes cleanly via ImageMagick!
     svg_tmp = Path("/tmp/_svg_verify.png")
     subprocess.run(["magick", str(svg_path), str(svg_tmp)], check=True)
     svg_arr = np.array(Image.open(svg_tmp).convert("RGB"))
@@ -472,64 +478,61 @@ def main():
     out_dir = Path("/home/stack/repos/temp/fingerprint-qr")
 
     # =========================================================================
-    # HERO 1: GAP-FREE Absorbed-Quiet-Zone Poster Oval Thumbprint (80x112 + V9 53x53)
+    # HERO 1: Organic Gap-Free Absorbed-QZ Poster Oval Thumbprint (80x112 + V9 53x53)
     # =========================================================================
-    print("Optimizing Hero 1: Gap-Free Absorbed-QZ Poster Thumbprint (V9 53x53 inside 80x112 oval)...")
+    print("Optimizing Hero 1: Organic Gap-Free Poster Thumbprint (V9 53x53 inside 80x112 oval)...")
     s9 = QArtSolver(9, URL_PREFIX, error="l", alphanumeric_url=True)
     n9 = s9.size
-    ph, pw = 112, 80  # Exact 1:1.40 oval proportion matching example.png (56x79 = 1:1.41)
+    ph, pw = 112, 80
     r0, c0 = (ph - n9) // 2, (pw - n9) // 2
     margin = 7
-
-    # Screen 12 phase offsets x 3 vertical alignments to pick best ridge harmony + max multi-decoder lock!
     det = cv2.QRCodeDetector()
+
+    # Screen phases x organic grain seeds to pick both best organic look & full multi-decoder lock!
     candidates = []
-    for ph_off in np.linspace(0, 2 * np.pi, 12, endpoint=False):
-        for sy in (-1.0, 0.0, 1.0):
-            ft, ff, fo = build_thumbprint_field(
-                ph, pw, wavelength=4.15, phase_offset=ph_off, shift_y=sy, add_breaks=True
+    for seed in (17, 29, 53, 71):
+        for ph_off in np.linspace(0, 2 * np.pi, 8, endpoint=False):
+            outer_b, qr_t, fld, oval = build_organic_thumbprint_field(
+                ph, pw, wavelength=3.95, phase_offset=ph_off, shift_y=0.0,
+                wobble_amp=0.80, pressure_amp=0.25, grain_amp=0.35, edge_jitter=0.11, duty=0.065,
+                seed=seed,
             )
             res, sc = optimize_single_target(
-                s9, ft[r0:r0+n9, c0:c0+n9], ff[r0:r0+n9, c0:c0+n9], fo[r0:r0+n9, c0:c0+n9], refine_iters=3
+                s9, qr_t[r0:r0+n9, c0:c0+n9], fld[r0:r0+n9, c0:c0+n9], oval[r0:r0+n9, c0:c0+n9], refine_iters=3
             )
-            # Quick check whether OpenCV also locks cleanly on this phase/halo geometry!
-            cv_tmp = np.pad(prune_tiny_components(ft.copy(), 5), margin, constant_values=0)
+            cv_tmp = np.pad(outer_b.copy(), margin, constant_values=0)
             qr_r, qr_c = r0 + margin, c0 + margin
             apply_local_finder_halos(cv_tmp, qr_r, qr_c, n9, halo=2)
             cv_tmp[qr_r:qr_r+n9, qr_c:qr_c+n9] = res["matrix"]
-            cv_tmp = clean_outer_stubs_outside_qr(cv_tmp, qr_r, qr_c, n9, min_outer_area=5)
-            # Render quick array to test OpenCV clean + rot90 + blur
+
             arr_t = np.zeros((cv_tmp.shape[0] * 10, cv_tmp.shape[1] * 10, 3), dtype=np.uint8)
             arr_t[:] = BLUE_RGB
             arr_t[np.repeat(np.repeat(cv_tmp, 10, axis=0), 10, axis=1) == 1] = WHITE_RGB
             inv_bgr = 255 - arr_t[:, :, ::-1]
             c_clean = det.detectAndDecode(inv_bgr)[0].lower().startswith(URL_PREFIX)
-            c_blur = det.detectAndDecode(cv2.GaussianBlur(inv_bgr, (5, 5), 1.0))[0].lower().startswith(URL_PREFIX)
-            total_rank = sc + (0.04 if c_clean else 0.0) + (0.02 if c_blur else 0.0)
-            candidates.append((total_rank, sc, c_clean, c_blur, ph_off, sy))
+            c_rot = det.detectAndDecode(np.rot90(inv_bgr, 1).copy())[0].lower().startswith(URL_PREFIX)
+            c_blur = det.detectAndDecode(cv2.GaussianBlur(inv_bgr, (5, 5), 1.1))[0].lower().startswith(URL_PREFIX)
+            rank = sc + (0.04 if c_clean else 0.0) + (0.02 if c_rot else 0.0) + (0.02 if c_blur else 0.0)
+            candidates.append((rank, sc, c_clean, c_rot, c_blur, ph_off, seed))
 
     candidates.sort(key=lambda t: t[0], reverse=True)
-    _, _, cc_win, cb_win, win_ph, win_sy = candidates[0]
-    print(f"  Best phase/shift: phase={win_ph:.2f} sy={win_sy} (cv2_clean={cc_win}, cv2_blur={cb_win})")
+    _, _, cc_w, cr_w, cb_w, win_ph, win_seed = candidates[0]
+    print(f"  Best organic config: seed={win_seed} phase={win_ph:.2f} (cv2: clean={cc_w}, rot={cr_w}, blur={cb_w})")
 
-    # Deep 12-iteration refinement on winning geometry!
-    ft_win, ff_win, fo_win = build_thumbprint_field(
-        ph, pw, wavelength=4.15, phase_offset=win_ph, shift_y=win_sy, add_breaks=True
+    outer_w, qr_tw, fld_w, oval_w = build_organic_thumbprint_field(
+        ph, pw, wavelength=3.95, phase_offset=win_ph, shift_y=0.0,
+        wobble_amp=0.80, pressure_amp=0.25, grain_amp=0.35, edge_jitter=0.11, duty=0.065,
+        seed=win_seed,
     )
     res_poster, sc_poster = optimize_single_target(
-        s9,
-        ft_win[r0:r0+n9, c0:c0+n9],
-        ff_win[r0:r0+n9, c0:c0+n9],
-        fo_win[r0:r0+n9, c0:c0+n9],
-        refine_iters=12,
+        s9, qr_tw[r0:r0+n9, c0:c0+n9], fld_w[r0:r0+n9, c0:c0+n9], oval_w[r0:r0+n9, c0:c0+n9], refine_iters=12
     )
     assert verify_rs_zero_errors(s9, res_poster["data_bytes"]), "RS zero-error check failed!"
 
-    canvas_poster = np.pad(prune_tiny_components(ft_win.copy(), 5), margin, constant_values=0)
+    canvas_poster = np.pad(outer_w.copy(), margin, constant_values=0)
     qr_r, qr_c = r0 + margin, c0 + margin
     apply_local_finder_halos(canvas_poster, qr_r, qr_c, n9, halo=2)
     canvas_poster[qr_r:qr_r+n9, qr_c:qr_c+n9] = res_poster["matrix"]
-    canvas_poster = clean_outer_stubs_outside_qr(canvas_poster, qr_r, qr_c, n9, min_outer_area=5)
 
     print(
         f"Hero 1 Winner: V9 mask={res_poster['mask_pattern']} match={res_poster['cw_match_ratio']*100:.1f}% "
@@ -548,27 +551,31 @@ def main():
     render_svg(canvas_poster, pl_svg, fg_hex=BLUE_HEX, bg_hex=WHITE_HEX, module_px=18)
 
     # =========================================================================
-    # HERO 2: Strict-ISO Standalone Oval-in-Square Thumbprint QR (V11 61x61)
+    # HERO 2: Organic Strict-ISO Standalone Oval Thumbprint QR (V11 61x61)
     # =========================================================================
-    print("\nOptimizing Hero 2: Strict-ISO Standalone Oval Thumbprint QR (V11 61x61, 3 corners outside oval)...")
+    print("\nOptimizing Hero 2: Organic Strict-ISO Standalone Oval QR (V11 61x61)...")
     s11 = QArtSolver(11, URL_PREFIX, error="l", alphanumeric_url=True)
     n11 = s11.size
 
     best_stand = (-1e9, None, None)
-    for ph_off in np.linspace(0, 2 * np.pi, 10, endpoint=False):
-        for sy in (-1.0, 0.0, 1.0):
-            t11, f11, o11 = build_thumbprint_field(
-                n11, n11, wavelength=4.2, phase_offset=ph_off, shift_y=sy,
-                oval_rx_frac=0.495, oval_ry_frac=0.498, super_n=2.25, add_breaks=False
+    for seed2 in (17, 29, 53):
+        for ph_off in np.linspace(0, 2 * np.pi, 8, endpoint=False):
+            _, t11, f11, o11 = build_organic_thumbprint_field(
+                n11, n11, wavelength=4.05, phase_offset=ph_off, shift_y=0.0,
+                oval_rx_frac=0.495, oval_ry_frac=0.498, super_n=2.25,
+                wobble_amp=0.70, pressure_amp=0.22, grain_amp=0.0, edge_jitter=0.0, duty=0.05,
+                seed=seed2,
             )
             res, sc = optimize_single_target(s11, t11, f11, o11, exterior_weight=220.0, refine_iters=3)
             if sc > best_stand[0]:
-                best_stand = (sc, res, (ph_off, sy))
+                best_stand = (sc, res, (ph_off, seed2))
 
-    win_ph2, win_sy2 = best_stand[2]
-    t11_w, f11_w, o11_w = build_thumbprint_field(
-        n11, n11, wavelength=4.2, phase_offset=win_ph2, shift_y=win_sy2,
-        oval_rx_frac=0.495, oval_ry_frac=0.498, super_n=2.25, add_breaks=False
+    win_ph2, win_seed2 = best_stand[2]
+    _, t11_w, f11_w, o11_w = build_organic_thumbprint_field(
+        n11, n11, wavelength=4.05, phase_offset=win_ph2, shift_y=0.0,
+        oval_rx_frac=0.495, oval_ry_frac=0.498, super_n=2.25,
+        wobble_amp=0.70, pressure_amp=0.22, grain_amp=0.0, edge_jitter=0.0, duty=0.05,
+        seed=win_seed2,
     )
     res_stand, sc_stand = optimize_single_target(
         s11, t11_w, f11_w, o11_w, exterior_weight=220.0, refine_iters=10
@@ -595,10 +602,10 @@ def main():
     # =========================================================================
     # FULL MULTI-DECODER STRESS TESTS + SVG ROUND-TRIP VERIFICATION
     # =========================================================================
-    stress_test_image(im_poster, p_png, p_svg, "Hero 1: Gap-Free Poster Thumbprint (White on #1A6DFF)", inverted=True)
-    stress_test_image(im_poster_light, pl_png, pl_svg, "Hero 1 Light: Gap-Free Poster Thumbprint (#1A6DFF on White)", inverted=False)
-    stress_test_image(im_stand, s_png, s_svg, "Hero 2: Strict-ISO Standalone Oval QR (White on #1A6DFF)", inverted=True)
-    stress_test_image(im_stand_light, sl_png, sl_svg, "Hero 2 Light: Strict-ISO Standalone Oval QR (#1A6DFF on White)", inverted=False)
+    stress_test_image(im_poster, p_png, p_svg, "Hero 1: Organic Gap-Free Poster (White on #1A6DFF)", inverted=True)
+    stress_test_image(im_poster_light, pl_png, pl_svg, "Hero 1 Light: Organic Gap-Free Poster (#1A6DFF on White)", inverted=False)
+    stress_test_image(im_stand, s_png, s_svg, "Hero 2: Organic Strict-ISO Standalone (White on #1A6DFF)", inverted=True)
+    stress_test_image(im_stand_light, sl_png, sl_svg, "Hero 2 Light: Organic Strict-ISO Standalone (#1A6DFF on White)", inverted=False)
 
 
 if __name__ == "__main__":

@@ -26,9 +26,9 @@ Self-contained QR code with an uninterrupted outer quiet zone and the three corn
 
 ## How It Works
 
-1. **Exact GF(2) QArt (`qart_engine.py`):** Encodes the case-insensitive domain in QR Alphanumeric mode (`HTTPS://HUMANTOUCH.MEDIA.MIT.EDU`) + `#` + a strict Numeric-mode fragment (`< 1000` per 10-bit group). Using Gaussian elimination over GF(2) on the Reed–Solomon generator matrix, ~69–73% of all codeword bits are solved to match the target thumbprint ridges **without corrupting any error-correction bytes** (85.5% exact codeword pixel match on Poster, 87.2% on Standalone).
-2. **Iterative Visual-Defect Priority Boosting (`generate_final.py`):** Prioritizes ridge spines, valley troughs, and clean oval contours while dispersing dependent parity bits onto ridge-edge transitions with 4×4 Bayer dithering, then iteratively boosts isolated specks across phase offsets, alignment shifts, and all 8 QR masks.
-3. **Absorbed Quiet Zone:** Because scanners locate the three 7×7 finder eyes (`1:1:3:1:1`) before sampling inside the homography grid, clearing only a local 2-module separator around the outer edges of the three finder squares lets the thumbprint ridges cross all four QR borders unbroken.
+1. **Exact GF(2) QArt (`qart_engine.py`):** Encodes the case-insensitive domain in QR Alphanumeric mode (`HTTPS://HUMANTOUCH.MEDIA.MIT.EDU`) + `#` + a strict Numeric-mode fragment (`< 1000` per 10-bit group). Using Gaussian elimination over GF(2) on the Reed–Solomon generator matrix, ~69–72% of all codeword bits are solved to match the target thumbprint ridges **without corrupting any error-correction bytes** (85.4% exact codeword pixel match on Poster, 87.0% on Standalone).
+2. **Organic 1-Bit Ink Texture (`generate_final.py`):** Applies multi-scale ridge-path wobble, smooth ink-pressure width modulation (1–2 px), organic rim roll-off, localized sweat-pore micro-breaks, and calibrated 1-bit edge roughness across the entire thumbprint so the outer strokes share the exact tactile irregularity of [example.png](./example.png) and blend seamlessly with the GF(2) QArt interior.
+3. **Iterative Visual-Defect Priority Boosting & Absorbed Quiet Zone:** Prioritizes ridge spines and valley troughs while dispersing dependent parity bits onto ridge-edge transitions with 4×4 Bayer dithering across phase offsets, organic seeds, and all 8 QR masks. Clearing only a local 2-module breathing halo around the outer edges of the three 7×7 finder eyes lets the irregular thumbprint ridges cross all four QR borders unbroken.
 
 ## Verification
 
@@ -36,7 +36,7 @@ Verified via independent Reed–Solomon zero-syndrome checks, ImageMagick SVG ro
 
 | Design | RS Zero-Error | `zxing-cpp` (Local) | `zxing-cpp` (Global) | OpenCV | `jsQR` | SVG Round-Trip |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| Poster (White on Blue / Blue on White) | Pass | 12/12 | 12/12 | 11/12 | Pass | Pass |
+| Poster (White on Blue / Blue on White) | Pass | 12/12 | 12/12 | 12/12 | Pass | Pass |
 | Standalone (White on Blue / Blue on White) | Pass | 12/12 | 12/12 | 12/12 | Pass | Pass |
 
 ## Usage
