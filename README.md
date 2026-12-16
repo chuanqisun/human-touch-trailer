@@ -39,6 +39,16 @@ Verified via independent Reed–Solomon zero-syndrome checks, ImageMagick SVG ro
 | Poster (White on Blue / Blue on White) | Pass | 12/12 | 12/12 | 12/12 | Pass | Pass |
 | Standalone (White on Blue / Blue on White) | Pass | 12/12 | 12/12 | 12/12 | Pass | Pass |
 
+## 3D Topographic Sculptures
+
+Four minimalist Three.js explorations built strictly in the flat `#1A6DFF` cobalt & `#FFFFFF` orthogonal 1-bit pixel aesthetic of [reference-poster.png](./reference-poster.png) (plus the multi-mode sandbox [thumbprint_qr_3d.html](./thumbprint_qr_3d.html)). Each embeds all 3,147 verified voxels from the poster QR and uses an optical dolly-zoom (`34° → 2.0°` FOV) so tilting overhead collapses the 3D mountain into the exact scannable 2D QR code (`Space` toggles 3D / Top-Down QR; `01 / 02 / 03 / 04` bottom-left links switch between designs):
+
+- **01 — [design_1_blueprint_monolith.html](./design_1_blueprint_monolith.html)** (*Isometric Architecture*): Strictly 2 colors (`#1A6DFF` + `#FFFFFF`), zero gradients—opaque cobalt columns with crisp 1px white architectural edges, horizontal contour strata, and flat white pixel rooftops.
+- **02 — [design_2_floating_strata.html](./design_2_floating_strata.html)** (*Suspended Contours*): Wafer-thin pure white 1-bit pixel plates suspended weightlessly across 10 discrete topographic elevation strata with hairline Swiss drafting plumb-lines and ground datum crosshairs.
+- **03 — [design_3_stepped_relief.html](./design_3_stepped_relief.html)** (*Monolithic Relief*): Stark hard-edge 3-tone Swiss/Bauhaus stepped voxel mountain—pure `#FFFFFF` top faces and two flat darker cobalt architectural planes (`#1152D4`, `#082B8A`) with crisp contour creases and zero gradients.
+- **04 — [design_4_vertical_monolith.html](./design_4_vertical_monolith.html)** (*Vertical Monolith*): Pure 2-color variant of Design 01 with all mid-wall horizontal contour lines and side top-rim lines removed—keeping only crisp vertical architectural edges and a single horizontal baseline at ground level (`y = 0`), plus an `ALL VERTICALS / MERGED WALLS` toggle.
+- **Animated 9:16 Reel Poster — [poster_reel_9x16.html](./poster_reel_9x16.html)**: Clean, zero-UI 9:16 Instagram Reel (`1080×1920` with top 12.5% and bottom 20.9% Reels overlay safe zones) using a true `OrthographicCamera` isometric projection, bold high-contrast white strokes on a sculpted non-flat alpine mountain silhouette, a 4-second side-profile horizontal-to-vertical reveal settling onto the scannable thumbprint QR, and a 1-second staggered reveal of the exact logos and pixel typography from [reference-poster.png](./reference-poster.png). Click anywhere (or press `Space`/`R`) to replay.
+
 ## Usage
 
 Regenerate all PNG/SVG assets and run the full verification suite with [`uv`](https://docs.astral.sh/uv/):
@@ -48,9 +58,20 @@ uv run --with numpy --with pillow --with zxing-cpp --with opencv-python-headless
   python3 generate_final.py
 ```
 
+Rebuild the 3 minimalist Three.js designs (or the interactive sandbox):
+
+```bash
+uv run --with numpy --with pillow --with opencv-python-headless python3 build_3d_designs.py
+uv run --with numpy --with pillow python3 build_poster_reel.py
+uv run --with numpy --with pillow --with opencv-python-headless python3 build_3d_html.py
+```
+
 ### Repo Layout
 
 - `qart_engine.py` — Reusable ISO/IEC 18004 GF(2) QArt solver
-- `generate_final.py` — Thumbprint ridge synthesis, optimizer, PNG/SVG exporter, and stress tests
+- `generate_final.py` — Organic thumbprint ridge synthesis, optimizer, PNG/SVG exporter, and stress tests
+- `build_poster_reel.py` & `poster_reel_9x16.html` — Animated 9:16 Instagram Reel poster (`reference-poster.png` brought to 3D life)
+- `build_3d_designs.py` & `design_{1,2,3,4}_*.html` — 4 poster-authentic minimalist Three.js 3D QR art pieces
+- `build_3d_html.py` & `thumbprint_qr_3d.html` — Multi-mode Three.js sandbox prototype
 - `thumbprint_qr_*.{png,svg}` — Ready-to-use raster and vector QR outputs
-- `research.md` & `example.png` — Original design notes and visual reference
+- `research.md`, `example.png`, `reference-poster.png` — Design notes and visual references
