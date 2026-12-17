@@ -1,0 +1,26 @@
+{
+  "characters": [
+    "A",
+    "l",
+    "i",
+    "v",
+    "e",
+    "."
+  ],
+  "character_start_times_seconds": [
+    0.0,
+    0.116,
+    0.209,
+    0.383,
+    0.441,
+    0.557
+  ],
+  "character_end_times_seconds": [
+    0.116,
+    0.209,
+    0.383,
+    0.441,
+    0.557,
+    0.789
+  ]
+}

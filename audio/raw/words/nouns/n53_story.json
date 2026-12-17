@@ -1,0 +1,26 @@
+{
+  "characters": [
+    "S",
+    "t",
+    "o",
+    "r",
+    "y",
+    "."
+  ],
+  "character_start_times_seconds": [
+    0.0,
+    0.116,
+    0.186,
+    0.302,
+    0.418,
+    0.534
+  ],
+  "character_end_times_seconds": [
+    0.116,
+    0.186,
+    0.302,
+    0.418,
+    0.534,
+    0.882
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "characters": [
+    "C",
+    "h",
+    "i",
+    "p",
+    "."
+  ],
+  "character_start_times_seconds": [
+    0.0,
+    0.116,
+    0.174,
+    0.267,
+    0.383
+  ],
+  "character_end_times_seconds": [
+    0.116,
+    0.174,
+    0.267,
+    0.383,
+    0.743
+  ]
+}

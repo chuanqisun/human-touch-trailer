@@ -1,0 +1,112 @@
+[
+  {
+    "slug": "a01_sarah",
+    "voice_id": "EXAVITQu4vr4xnSDxMaL",
+    "name": "Sarah",
+    "profile": "F / American / warm",
+    "text": "AI.",
+    "file": "audio/raw/ai_only/a01_sarah.mp3",
+    "duration": 0.6966,
+    "speech_start": 0.0,
+    "speech_end": 0.441
+  },
+  {
+    "slug": "a02_lily",
+    "voice_id": "pFZP5JQG7iQjIQuC4Bku",
+    "name": "Lily",
+    "profile": "F / British / velvety",
+    "text": "AI.",
+    "file": "audio/raw/ai_only/a02_lily.mp3",
+    "duration": 0.6966,
+    "speech_start": 0.0,
+    "speech_end": 0.406
+  },
+  {
+    "slug": "a03_brian",
+    "voice_id": "nPczCjzI2devNBz1zQrb",
+    "name": "Brian",
+    "profile": "M / American / warm baritone",
+    "text": "AI.",
+    "file": "audio/raw/ai_only/a03_brian.mp3",
+    "duration": 0.7895,
+    "speech_start": 0.0,
+    "speech_end": 0.453
+  },
+  {
+    "slug": "a04_george",
+    "voice_id": "JBFqnCBsd6RMkjVDRZzb",
+    "name": "George",
+    "profile": "M / British / warm",
+    "text": "AI.",
+    "file": "audio/raw/ai_only/a04_george.mp3",
+    "duration": 0.743,
+    "speech_start": 0.0,
+    "speech_end": 0.453
+  },
+  {
+    "slug": "a05_amy",
+    "voice_id": "bhJUNIXWQQ94l8eI2VUf",
+    "name": "Amy",
+    "profile": "F / Beijing Mandarin / gentle",
+    "text": "AI.",
+    "file": "audio/raw/ai_only/a05_amy.mp3",
+    "duration": 0.6037,
+    "speech_start": 0.0,
+    "speech_end": 0.313
+  },
+  {
+    "slug": "a06_ren",
+    "voice_id": "Z7x6vTWwfdHCalSvpKNn",
+    "name": "Ren",
+    "profile": "M / Japanese / serene deep",
+    "text": "AI.",
+    "file": "audio/raw/ai_only/a06_ren.mp3",
+    "duration": 0.743,
+    "speech_start": 0.0,
+    "speech_end": 0.43
+  },
+  {
+    "slug": "a07_emmaline",
+    "voice_id": "nDJIICjR9zfJExIFeSCN",
+    "name": "Emmaline",
+    "profile": "F / youth British / delicate",
+    "text": "AI.",
+    "file": "audio/raw/ai_only/a07_emmaline.mp3",
+    "duration": 0.6037,
+    "speech_start": 0.0,
+    "speech_end": 0.372
+  },
+  {
+    "slug": "a08_jane",
+    "voice_id": "0Aj540a9UWvQPWdx9Zq4",
+    "name": "Jane",
+    "profile": "F / Taiwan Mandarin / calm",
+    "text": "AI.",
+    "file": "audio/raw/ai_only/a08_jane.mp3",
+    "duration": 0.6966,
+    "speech_start": 0.0,
+    "speech_end": 0.395
+  },
+  {
+    "slug": "a09_ryan",
+    "voice_id": "NOUqdwPiNzHaOPOi4vC8",
+    "name": "Ryan",
+    "profile": "M / elder British / resonant",
+    "text": "AI.",
+    "file": "audio/raw/ai_only/a09_ryan.mp3",
+    "duration": 0.4644,
+    "speech_start": 0.0,
+    "speech_end": 0.313
+  },
+  {
+    "slug": "a10_river",
+    "voice_id": "SAz9YHcvj6GT2YYXdXww",
+    "name": "River",
+    "profile": "N / American / calm neutral",
+    "text": "AI.",
+    "file": "audio/raw/ai_only/a10_river.mp3",
+    "duration": 0.6037,
+    "speech_start": 0.0,
+    "speech_end": 0.302
+  }
+]

@@ -1,0 +1,23 @@
+{
+  "characters": [
+    "D",
+    "o",
+    "o",
+    "r",
+    "."
+  ],
+  "character_start_times_seconds": [
+    0.0,
+    0.116,
+    0.232,
+    0.267,
+    0.36
+  ],
+  "character_end_times_seconds": [
+    0.116,
+    0.232,
+    0.267,
+    0.36,
+    0.65
+  ]
+}

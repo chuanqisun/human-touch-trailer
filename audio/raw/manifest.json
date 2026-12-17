@@ -1,0 +1,636 @@
+[
+  {
+    "slug": "01_sarah_curiosity",
+    "voice_id": "EXAVITQu4vr4xnSDxMaL",
+    "name": "Sarah",
+    "profile": "F / young / American / warm",
+    "line_num": 1,
+    "text": "Curiosity is human touch.",
+    "file": "audio/raw/01_sarah_curiosity.mp3",
+    "duration": 1.904,
+    "words": [
+      {
+        "word": "Curiosity",
+        "start": 0.035,
+        "end": 0.743
+      },
+      {
+        "word": "is",
+        "start": 0.824,
+        "end": 0.929
+      },
+      {
+        "word": "human",
+        "start": 0.987,
+        "end": 1.254
+      },
+      {
+        "word": "touch",
+        "start": 1.3,
+        "end": 1.672
+      }
+    ],
+    "speech_start": 0.035,
+    "speech_end": 1.672,
+    "t_is": 0.824,
+    "t_human": 0.987,
+    "t_touch": 1.3,
+    "t_touch_end": 1.672,
+    "tail_dur": 0.848
+  },
+  {
+    "slug": "02_charlie_agency",
+    "voice_id": "IKne3meq5aSn9XLyUdCD",
+    "name": "Charlie",
+    "profile": "M / young / Australian / energetic",
+    "line_num": 2,
+    "text": "Agency is human touch.",
+    "file": "audio/raw/02_charlie_agency.mp3",
+    "duration": 1.6254,
+    "words": [
+      {
+        "word": "Agency",
+        "start": 0.035,
+        "end": 0.511
+      },
+      {
+        "word": "is",
+        "start": 0.557,
+        "end": 0.639
+      },
+      {
+        "word": "human",
+        "start": 0.685,
+        "end": 0.929
+      },
+      {
+        "word": "touch",
+        "start": 0.975,
+        "end": 1.254
+      }
+    ],
+    "speech_start": 0.035,
+    "speech_end": 1.254,
+    "t_is": 0.557,
+    "t_human": 0.685,
+    "t_touch": 0.975,
+    "t_touch_end": 1.254,
+    "tail_dur": 0.697
+  },
+  {
+    "slug": "03_lily_empathy",
+    "voice_id": "pFZP5JQG7iQjIQuC4Bku",
+    "name": "Lily",
+    "profile": "F / middle / British / velvety",
+    "line_num": 3,
+    "text": "Empathy is human touch.",
+    "file": "audio/raw/03_lily_empathy.mp3",
+    "duration": 1.3003,
+    "words": [
+      {
+        "word": "Empathy",
+        "start": 0.035,
+        "end": 0.418
+      },
+      {
+        "word": "is",
+        "start": 0.464,
+        "end": 0.546
+      },
+      {
+        "word": "human",
+        "start": 0.592,
+        "end": 0.836
+      },
+      {
+        "word": "touch",
+        "start": 0.882,
+        "end": 1.161
+      }
+    ],
+    "speech_start": 0.035,
+    "speech_end": 1.161,
+    "t_is": 0.464,
+    "t_human": 0.592,
+    "t_touch": 0.882,
+    "t_touch_end": 1.161,
+    "tail_dur": 0.6970000000000001
+  },
+  {
+    "slug": "04_george_imagination",
+    "voice_id": "JBFqnCBsd6RMkjVDRZzb",
+    "name": "George",
+    "profile": "M / middle / British / storyteller",
+    "line_num": 4,
+    "text": "Imagination is human touch.",
+    "file": "audio/raw/04_george_imagination.mp3",
+    "duration": 1.8576,
+    "words": [
+      {
+        "word": "Imagination",
+        "start": 0.035,
+        "end": 0.708
+      },
+      {
+        "word": "is",
+        "start": 0.755,
+        "end": 0.836
+      },
+      {
+        "word": "human",
+        "start": 0.882,
+        "end": 1.149
+      },
+      {
+        "word": "touch",
+        "start": 1.196,
+        "end": 1.521
+      }
+    ],
+    "speech_start": 0.035,
+    "speech_end": 1.521,
+    "t_is": 0.755,
+    "t_human": 0.882,
+    "t_touch": 1.196,
+    "t_touch_end": 1.521,
+    "tail_dur": 0.7659999999999999
+  },
+  {
+    "slug": "05_bill_mastery",
+    "voice_id": "pqHfZKP75CvOlQylNhV4",
+    "name": "Bill",
+    "profile": "M / elder / American / wise",
+    "line_num": 5,
+    "text": "Mastery is human touch.",
+    "file": "audio/raw/05_bill_mastery.mp3",
+    "duration": 1.6718,
+    "words": [
+      {
+        "word": "Mastery",
+        "start": 0.07,
+        "end": 0.511
+      },
+      {
+        "word": "is",
+        "start": 0.569,
+        "end": 0.639
+      },
+      {
+        "word": "human",
+        "start": 0.697,
+        "end": 0.952
+      },
+      {
+        "word": "touch",
+        "start": 0.998,
+        "end": 1.335
+      }
+    ],
+    "speech_start": 0.07,
+    "speech_end": 1.335,
+    "t_is": 0.569,
+    "t_human": 0.697,
+    "t_touch": 0.998,
+    "t_touch_end": 1.335,
+    "tail_dur": 0.766
+  },
+  {
+    "slug": "06_amy_connection",
+    "voice_id": "bhJUNIXWQQ94l8eI2VUf",
+    "name": "Amy",
+    "profile": "F / young / Beijing Mandarin accent",
+    "line_num": 7,
+    "text": "Connection is human touch.",
+    "file": "audio/raw/06_amy_connection.mp3",
+    "duration": 1.3932,
+    "words": [
+      {
+        "word": "Connection",
+        "start": 0.07,
+        "end": 0.418
+      },
+      {
+        "word": "is",
+        "start": 0.453,
+        "end": 0.511
+      },
+      {
+        "word": "human",
+        "start": 0.546,
+        "end": 0.755
+      },
+      {
+        "word": "touch",
+        "start": 0.789,
+        "end": 1.068
+      }
+    ],
+    "speech_start": 0.07,
+    "speech_end": 1.068,
+    "t_is": 0.453,
+    "t_human": 0.546,
+    "t_touch": 0.789,
+    "t_touch_end": 1.068,
+    "tail_dur": 0.615
+  },
+  {
+    "slug": "07_river_creativity",
+    "voice_id": "SAz9YHcvj6GT2YYXdXww",
+    "name": "River",
+    "profile": "N / middle / American / relaxed",
+    "line_num": 9,
+    "text": "Creativity is human touch.",
+    "file": "audio/raw/07_river_creativity.mp3",
+    "duration": 1.6254,
+    "words": [
+      {
+        "word": "Creativity",
+        "start": 0.07,
+        "end": 0.58
+      },
+      {
+        "word": "is",
+        "start": 0.615,
+        "end": 0.685
+      },
+      {
+        "word": "human",
+        "start": 0.731,
+        "end": 0.975
+      },
+      {
+        "word": "touch",
+        "start": 1.022,
+        "end": 1.312
+      }
+    ],
+    "speech_start": 0.07,
+    "speech_end": 1.312,
+    "t_is": 0.615,
+    "t_human": 0.731,
+    "t_touch": 1.022,
+    "t_touch_end": 1.312,
+    "tail_dur": 0.6970000000000001
+  },
+  {
+    "slug": "08_lucky_discovery",
+    "voice_id": "R5E9sH7cGUEbuu7YE7K7",
+    "name": "Lucky Chan",
+    "profile": "M / middle / Hong Kong Cantonese",
+    "line_num": 11,
+    "text": "Discovery is human touch.",
+    "file": "audio/raw/08_lucky_discovery.mp3",
+    "duration": 1.3932,
+    "words": [
+      {
+        "word": "Discovery",
+        "start": 0.058,
+        "end": 0.476
+      },
+      {
+        "word": "is",
+        "start": 0.499,
+        "end": 0.557
+      },
+      {
+        "word": "human",
+        "start": 0.604,
+        "end": 0.848
+      },
+      {
+        "word": "touch",
+        "start": 0.894,
+        "end": 1.138
+      }
+    ],
+    "speech_start": 0.058,
+    "speech_end": 1.138,
+    "t_is": 0.499,
+    "t_human": 0.604,
+    "t_touch": 0.894,
+    "t_touch_end": 1.138,
+    "tail_dur": 0.6389999999999999
+  },
+  {
+    "slug": "09_ryan_wisdom",
+    "voice_id": "NOUqdwPiNzHaOPOi4vC8",
+    "name": "Ryan",
+    "profile": "M / elder / British / deep timbre",
+    "line_num": 12,
+    "text": "Wisdom is human touch.",
+    "file": "audio/raw/09_ryan_wisdom.mp3",
+    "duration": 1.3468,
+    "words": [
+      {
+        "word": "Wisdom",
+        "start": 0.023,
+        "end": 0.337
+      },
+      {
+        "word": "is",
+        "start": 0.395,
+        "end": 0.464
+      },
+      {
+        "word": "human",
+        "start": 0.511,
+        "end": 0.813
+      },
+      {
+        "word": "touch",
+        "start": 0.871,
+        "end": 1.173
+      }
+    ],
+    "speech_start": 0.023,
+    "speech_end": 1.173,
+    "t_is": 0.395,
+    "t_human": 0.511,
+    "t_touch": 0.871,
+    "t_touch_end": 1.173,
+    "tail_dur": 0.778
+  },
+  {
+    "slug": "10_alice_craft",
+    "voice_id": "Xb7hH8MSUJpSbSDYk0k2",
+    "name": "Alice",
+    "profile": "F / middle / British / crisp",
+    "line_num": 19,
+    "text": "Craft is human touch.",
+    "file": "audio/raw/10_alice_craft.mp3",
+    "duration": 1.8112,
+    "words": [
+      {
+        "word": "Craft",
+        "start": 0.07,
+        "end": 0.43
+      },
+      {
+        "word": "is",
+        "start": 0.499,
+        "end": 0.592
+      },
+      {
+        "word": "human",
+        "start": 0.662,
+        "end": 1.01
+      },
+      {
+        "word": "touch",
+        "start": 1.08,
+        "end": 1.474
+      }
+    ],
+    "speech_start": 0.07,
+    "speech_end": 1.474,
+    "t_is": 0.499,
+    "t_human": 0.662,
+    "t_touch": 1.08,
+    "t_touch_end": 1.474,
+    "tail_dur": 0.975
+  },
+  {
+    "slug": "11_emmaline_wonder",
+    "voice_id": "nDJIICjR9zfJExIFeSCN",
+    "name": "Emmaline",
+    "profile": "F / youth / British / bright",
+    "line_num": 29,
+    "text": "Wonder is human touch.",
+    "file": "audio/raw/11_emmaline_wonder.mp3",
+    "duration": 1.4861,
+    "words": [
+      {
+        "word": "Wonder",
+        "start": 0.046,
+        "end": 0.36
+      },
+      {
+        "word": "is",
+        "start": 0.418,
+        "end": 0.499
+      },
+      {
+        "word": "human",
+        "start": 0.557,
+        "end": 0.813
+      },
+      {
+        "word": "touch",
+        "start": 0.871,
+        "end": 1.207
+      }
+    ],
+    "speech_start": 0.046,
+    "speech_end": 1.207,
+    "t_is": 0.418,
+    "t_human": 0.557,
+    "t_touch": 0.871,
+    "t_touch_end": 1.207,
+    "tail_dur": 0.7890000000000001
+  },
+  {
+    "slug": "12_jane_presence",
+    "voice_id": "0Aj540a9UWvQPWdx9Zq4",
+    "name": "Jane",
+    "profile": "F / middle / Taiwan Mandarin / calm",
+    "line_num": 24,
+    "text": "Presence is human touch.",
+    "file": "audio/raw/12_jane_presence.mp3",
+    "duration": 1.3932,
+    "words": [
+      {
+        "word": "Presence",
+        "start": 0.046,
+        "end": 0.406
+      },
+      {
+        "word": "is",
+        "start": 0.43,
+        "end": 0.511
+      },
+      {
+        "word": "human",
+        "start": 0.557,
+        "end": 0.789
+      },
+      {
+        "word": "touch",
+        "start": 0.836,
+        "end": 1.091
+      }
+    ],
+    "speech_start": 0.046,
+    "speech_end": 1.091,
+    "t_is": 0.43,
+    "t_human": 0.557,
+    "t_touch": 0.836,
+    "t_touch_end": 1.091,
+    "tail_dur": 0.661
+  },
+  {
+    "slug": "13_ren_listening",
+    "voice_id": "Z7x6vTWwfdHCalSvpKNn",
+    "name": "Ren",
+    "profile": "M / young / Japanese / calm deep",
+    "line_num": 58,
+    "text": "Listening is human touch.",
+    "file": "audio/raw/13_ren_listening.mp3",
+    "duration": 1.579,
+    "words": [
+      {
+        "word": "Listening",
+        "start": 0.035,
+        "end": 0.43
+      },
+      {
+        "word": "is",
+        "start": 0.488,
+        "end": 0.569
+      },
+      {
+        "word": "human",
+        "start": 0.627,
+        "end": 0.882
+      },
+      {
+        "word": "touch",
+        "start": 0.929,
+        "end": 1.219
+      }
+    ],
+    "speech_start": 0.035,
+    "speech_end": 1.219,
+    "t_is": 0.488,
+    "t_human": 0.627,
+    "t_touch": 0.929,
+    "t_touch_end": 1.219,
+    "tail_dur": 0.7310000000000001
+  },
+  {
+    "slug": "14_brian_courage",
+    "voice_id": "nPczCjzI2devNBz1zQrb",
+    "name": "Brian",
+    "profile": "M / middle / American / baritone",
+    "line_num": 70,
+    "text": "Courage is human touch.",
+    "file": "audio/raw/14_brian_courage.mp3",
+    "duration": 1.5325,
+    "words": [
+      {
+        "word": "Courage",
+        "start": 0.035,
+        "end": 0.383
+      },
+      {
+        "word": "is",
+        "start": 0.418,
+        "end": 0.488
+      },
+      {
+        "word": "human",
+        "start": 0.534,
+        "end": 0.813
+      },
+      {
+        "word": "touch",
+        "start": 0.859,
+        "end": 1.173
+      }
+    ],
+    "speech_start": 0.035,
+    "speech_end": 1.173,
+    "t_is": 0.418,
+    "t_human": 0.534,
+    "t_touch": 0.859,
+    "t_touch_end": 1.173,
+    "tail_dur": 0.7550000000000001
+  },
+  {
+    "slug": "15_kanna_asking_why",
+    "voice_id": "2p4TIqCFIW0l01AUiQLA",
+    "name": "Kanna Fuji",
+    "profile": "F / young / Japanese / elegant",
+    "line_num": 92,
+    "text": "Asking why is human touch.",
+    "file": "audio/raw/15_kanna_asking_why.mp3",
+    "duration": 1.4861,
+    "words": [
+      {
+        "word": "Asking",
+        "start": 0.035,
+        "end": 0.348
+      },
+      {
+        "word": "why",
+        "start": 0.418,
+        "end": 0.569
+      },
+      {
+        "word": "is",
+        "start": 0.604,
+        "end": 0.697
+      },
+      {
+        "word": "human",
+        "start": 0.743,
+        "end": 0.987
+      },
+      {
+        "word": "touch",
+        "start": 1.033,
+        "end": 1.312
+      }
+    ],
+    "speech_start": 0.035,
+    "speech_end": 1.312,
+    "t_is": 0.604,
+    "t_human": 0.743,
+    "t_touch": 1.033,
+    "t_touch_end": 1.312,
+    "tail_dur": 0.7080000000000001
+  },
+  {
+    "slug": "16_jessica_staying_human",
+    "voice_id": "cgSgspJ2msm6clMCkdW9",
+    "name": "Jessica",
+    "profile": "F / young / American / bright warm",
+    "line_num": 100,
+    "text": "Staying human is human touch.",
+    "file": "audio/raw/16_jessica_staying_human.mp3",
+    "duration": 1.6718,
+    "words": [
+      {
+        "word": "Staying",
+        "start": 0.058,
+        "end": 0.337
+      },
+      {
+        "word": "human",
+        "start": 0.383,
+        "end": 0.639
+      },
+      {
+        "word": "is",
+        "start": 0.685,
+        "end": 0.743
+      },
+      {
+        "word": "human",
+        "start": 0.778,
+        "end": 0.987
+      },
+      {
+        "word": "touch",
+        "start": 1.022,
+        "end": 1.312
+      }
+    ],
+    "speech_start": 0.058,
+    "speech_end": 1.312,
+    "t_is": 0.685,
+    "t_human": 0.778,
+    "t_touch": 1.022,
+    "t_touch_end": 1.312,
+    "tail_dur": 0.627
+  }
+]

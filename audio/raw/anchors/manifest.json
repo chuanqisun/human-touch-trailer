@@ -1,0 +1,194 @@
+[
+  {
+    "slug": "a1_sarah_this_is_human_touch",
+    "voice_id": "EXAVITQu4vr4xnSDxMaL",
+    "name": "Sarah",
+    "text": "This... is human touch.",
+    "file": "audio/raw/anchors/a1_sarah_this_is_human_touch.mp3",
+    "duration": 1.8576,
+    "words": [
+      {
+        "word": "This",
+        "start": 0.035,
+        "end": 0.325
+      },
+      {
+        "word": "is",
+        "start": 0.511,
+        "end": 0.708
+      },
+      {
+        "word": "human",
+        "start": 0.789,
+        "end": 1.115
+      },
+      {
+        "word": "touch",
+        "start": 1.173,
+        "end": 1.567
+      }
+    ],
+    "speech_start": 0.035,
+    "speech_end": 1.567,
+    "t_is": 0.511,
+    "t_human": 0.789,
+    "t_touch": 1.173,
+    "t_touch_end": 1.567,
+    "tail_dur": 1.056
+  },
+  {
+    "slug": "a2_brian_this_is_human_touch",
+    "voice_id": "nPczCjzI2devNBz1zQrb",
+    "name": "Brian",
+    "text": "This... is human touch.",
+    "file": "audio/raw/anchors/a2_brian_this_is_human_touch.mp3",
+    "duration": 1.9969,
+    "words": [
+      {
+        "word": "This",
+        "start": 0.046,
+        "end": 0.302
+      },
+      {
+        "word": "is",
+        "start": 0.697,
+        "end": 0.871
+      },
+      {
+        "word": "human",
+        "start": 0.94,
+        "end": 1.242
+      },
+      {
+        "word": "touch",
+        "start": 1.3,
+        "end": 1.625
+      }
+    ],
+    "speech_start": 0.046,
+    "speech_end": 1.625,
+    "t_is": 0.697,
+    "t_human": 0.94,
+    "t_touch": 1.3,
+    "t_touch_end": 1.625,
+    "tail_dur": 0.928
+  },
+  {
+    "slug": "a3_lily_is_human_touch",
+    "voice_id": "pFZP5JQG7iQjIQuC4Bku",
+    "name": "Lily",
+    "text": "is... human touch.",
+    "file": "audio/raw/anchors/a3_lily_is_human_touch.mp3",
+    "duration": 1.579,
+    "words": [
+      {
+        "word": "is",
+        "start": 0.046,
+        "end": 0.209
+      },
+      {
+        "word": "human",
+        "start": 0.418,
+        "end": 0.801
+      },
+      {
+        "word": "touch",
+        "start": 0.859,
+        "end": 1.231
+      }
+    ],
+    "speech_start": 0.046,
+    "speech_end": 1.231,
+    "t_is": 0.046,
+    "t_human": 0.418,
+    "t_touch": 0.859,
+    "t_touch_end": 1.231,
+    "tail_dur": 1.185
+  },
+  {
+    "slug": "a4_george_is_human_touch",
+    "voice_id": "JBFqnCBsd6RMkjVDRZzb",
+    "name": "George",
+    "text": "is... human touch.",
+    "file": "audio/raw/anchors/a4_george_is_human_touch.mp3",
+    "duration": 1.4396,
+    "words": [
+      {
+        "word": "is",
+        "start": 0.035,
+        "end": 0.186
+      },
+      {
+        "word": "human",
+        "start": 0.325,
+        "end": 0.662
+      },
+      {
+        "word": "touch",
+        "start": 0.72,
+        "end": 1.091
+      }
+    ],
+    "speech_start": 0.035,
+    "speech_end": 1.091,
+    "t_is": 0.035,
+    "t_human": 0.325,
+    "t_touch": 0.72,
+    "t_touch_end": 1.091,
+    "tail_dur": 1.056
+  },
+  {
+    "slug": "a5_ryan_human_touch",
+    "voice_id": "NOUqdwPiNzHaOPOi4vC8",
+    "name": "Ryan",
+    "text": "Human... touch.",
+    "file": "audio/raw/anchors/a5_ryan_human_touch.mp3",
+    "duration": 1.0681,
+    "words": [
+      {
+        "word": "Human",
+        "start": 0.035,
+        "end": 0.372
+      },
+      {
+        "word": "touch",
+        "start": 0.534,
+        "end": 0.894
+      }
+    ],
+    "speech_start": 0.035,
+    "speech_end": 0.894,
+    "t_is": null,
+    "t_human": 0.035,
+    "t_touch": 0.534,
+    "t_touch_end": 0.894,
+    "tail_dur": null
+  },
+  {
+    "slug": "a6_jessica_human_touch",
+    "voice_id": "cgSgspJ2msm6clMCkdW9",
+    "name": "Jessica",
+    "text": "Human... touch.",
+    "file": "audio/raw/anchors/a6_jessica_human_touch.mp3",
+    "duration": 1.4396,
+    "words": [
+      {
+        "word": "Human",
+        "start": 0.035,
+        "end": 0.372
+      },
+      {
+        "word": "touch",
+        "start": 0.72,
+        "end": 1.068
+      }
+    ],
+    "speech_start": 0.035,
+    "speech_end": 1.068,
+    "t_is": null,
+    "t_human": 0.035,
+    "t_touch": 0.72,
+    "t_touch_end": 1.068,
+    "tail_dur": null
+  }
+]

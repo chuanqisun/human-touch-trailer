@@ -47,7 +47,10 @@ Four minimalist Three.js explorations built strictly in the flat `#1A6DFF` cobal
 - **02 — [design_2_floating_strata.html](./design_2_floating_strata.html)** (*Suspended Contours*): Wafer-thin pure white 1-bit pixel plates suspended weightlessly across 10 discrete topographic elevation strata with hairline Swiss drafting plumb-lines and ground datum crosshairs.
 - **03 — [design_3_stepped_relief.html](./design_3_stepped_relief.html)** (*Monolithic Relief*): Stark hard-edge 3-tone Swiss/Bauhaus stepped voxel mountain—pure `#FFFFFF` top faces and two flat darker cobalt architectural planes (`#1152D4`, `#082B8A`) with crisp contour creases and zero gradients.
 - **04 — [design_4_vertical_monolith.html](./design_4_vertical_monolith.html)** (*Vertical Monolith*): Pure 2-color variant of Design 01 with all mid-wall horizontal contour lines and side top-rim lines removed—keeping only crisp vertical architectural edges and a single horizontal baseline at ground level (`y = 0`), plus an `ALL VERTICALS / MERGED WALLS` toggle.
-- **Animated 9:16 Reel Poster — [poster_reel_9x16.html](./poster_reel_9x16.html)**: Clean, zero-UI 9:16 Instagram Reel (`1080×1920` with top 12.5% and bottom 20.9% Reels overlay safe zones) using a true `OrthographicCamera` isometric projection, bold high-contrast white strokes on a sculpted non-flat alpine mountain silhouette, a 4-second side-profile horizontal-to-vertical reveal settling onto the scannable thumbprint QR, and a 1-second staggered reveal of the exact logos and pixel typography from [reference-poster.png](./reference-poster.png). Click anywhere (or press `Space`/`R`) to replay.
+- **Animated 9:16 Reel Poster (Silent) — [poster_reel_9x16.html](./poster_reel_9x16.html)**: Clean, zero-UI 9:16 Instagram Reel (`1080×1920` with top 12.6% and bottom 20.9% Reels overlay safe zones) using a true `OrthographicCamera` isometric projection, bold high-contrast white strokes on a sculpted non-flat alpine mountain silhouette, a 4-second overlapping helical reveal settling onto the scannable thumbprint QR, and a 1-second staggered reveal of the exact logos and pixel typography from [reference-poster.png](./reference-poster.png).
+- **Multimedia Reel 1 (Minimalist Sound Wave) — [poster_reel_multimedia_1.html](./poster_reel_multimedia_1.html)** ([1080p MP4](./poster_reel_multimedia_1_1080p.mp4)): Syncs the 9:16 isometric 3D→2D reel (`9.20s` total: smooth music fade-in from silence & flat horizon `0.00s→0.75s`, `easeInOutCubic`-accelerated helical sweep settling at `6.00s`, staggered text reveal `5.88s→6.98s`, and warm sustained D-major-9th choir decay through `9.20s`) with [sound_15.html](./sound_15.html)'s 64-voice Web Audio engine (`64` unique words, `54%` mid focus, `6.0s` settle, `L→R` stereo). Pre-renders exact 44.1kHz stereo stems via `OfflineAudioContext` for locked 60–120 FPS playback and 100% authentic real-PCM visualization. Features a single crisp `#FFFFFF` live line wave below the sculpture that hands off cleanly to the poster typography at `6.00s`.
+- **Multimedia Reel 2 (3D Rod Voice Visualizer) — [poster_reel_multimedia_2.html](./poster_reel_multimedia_2.html)** ([1080p MP4](./poster_reel_multimedia_2_1080p.mp4)): Uses the 3,147 3D mountain rods themselves as an authentic 64-band real-PCM voice FFT histogram visualizer (strictly vertical along `Y` so the top-down orthographic QR remains 100% invariant). Starts dead-flat in silence, blooms smoothly from the isolated fading-in musical bed before solo “AI” enters at `0.75s` (preventing any frame-1 height jump), maps authentic stereo inter-channel decorrelation (`1 - |corr(L, R)|`) directly to 3D turbulence and 1-bit cliff noise peaking right during the accelerated middle storm (`~3.50s`), calms into crystal clarity on solo “Human” at `6.00s`, and sustains the warm choir chord through `9.20s`. Hidden browser shortcuts: `W` exports the lossless `9.2s` WAV; `V` exports `1080×1920` WebM video.
+- **Multimedia Reel 3 (3D Radial Acoustic Wavefield → 2D QR · 10s) — [poster_reel_multimedia_3.html](./poster_reel_multimedia_3.html)** ([1080p MP4](./poster_reel_multimedia_3_1080p.mp4)): Replaces any static mountain or 2D→3D mode switch with one unified, camera-independent 3D radial acoustic wavefield (`128×64` `uWaveFieldTex`): live stereo PCM and 64-band vocal FFT hit the central summit ridge at exact `τ = 0.00s` and radiate outward down the alpine slopes (`τ = 0.00s → 0.48s`) into the lower foreground and perimeter foothills. Driven purely by audio energy (`uSoundDepth`), multi-layered rod heights emerge progressively right inside the initial frontal view (`polar = 90°`, `azimuth = -180°`, pixel-locked lower baseline at `y = 0`) even before the original continuous orbit (`-180° → 0°`, lifting `90° → 0°`) begins — eliminating any tall front fence or abrupt 2D→3D jump before settling onto the scannable 2D QR at `6.00s` and sustaining through `10.00s`.
 
 ## Usage
 
@@ -58,19 +61,26 @@ uv run --with numpy --with pillow --with zxing-cpp --with opencv-python-headless
   python3 generate_final.py
 ```
 
-Rebuild the 3 minimalist Three.js designs (or the interactive sandbox):
+Rebuild the minimalist Three.js designs, multimedia reels, or render sharp frame-by-frame `1080×1920 @ 60fps` Instagram Reels MP4s:
 
 ```bash
 uv run --with numpy --with pillow --with opencv-python-headless python3 build_3d_designs.py
 uv run --with numpy --with pillow python3 build_poster_reel.py
-uv run --with numpy --with pillow --with opencv-python-headless python3 build_3d_html.py
+uv run --with numpy --with pillow python3 build_poster_multimedia.py
+uv run --with numpy --with pillow python3 build_poster_multimedia_3.py
+uv run --with playwright python3 render_1080p_reel.py poster_reel_multimedia_3.html --fps 60 --crf 15
+uv run --with playwright python3 render_1080p_reel.py poster_reel_multimedia_2.html --fps 60 --crf 15
+uv run --with playwright python3 render_1080p_reel.py poster_reel_multimedia_1.html --fps 60 --crf 15
 ```
 
 ### Repo Layout
 
 - `qart_engine.py` — Reusable ISO/IEC 18004 GF(2) QArt solver
 - `generate_final.py` — Organic thumbprint ridge synthesis, optimizer, PNG/SVG exporter, and stress tests
-- `build_poster_reel.py` & `poster_reel_9x16.html` — Animated 9:16 Instagram Reel poster (`reference-poster.png` brought to 3D life)
+- `build_poster_multimedia.py`, `build_poster_multimedia_3.py` & `poster_reel_multimedia_{1,2,3}.html` — Audio-reactive 9:16 Reels synced to `sound_15.html`
+- `render_1080p_reel.py` & `poster_reel_multimedia_{1,2,3}_1080p.mp4` — Deterministic frame-by-frame `1080×1920 @ 60fps` H.264 Instagram Reels renderer & outputs
+- `render_cover.py` & `poster_reel_cover_1080x1920.png` — Static `1080×1920` 3/4 orthographic 3D cover image with full poster labels
+- `build_poster_reel.py` & `poster_reel_9x16.html` — Silent animated 9:16 Instagram Reel poster (`reference-poster.png` brought to 3D life)
 - `build_3d_designs.py` & `design_{1,2,3,4}_*.html` — 4 poster-authentic minimalist Three.js 3D QR art pieces
 - `build_3d_html.py` & `thumbprint_qr_3d.html` — Multi-mode Three.js sandbox prototype
 - `thumbprint_qr_*.{png,svg}` — Ready-to-use raster and vector QR outputs

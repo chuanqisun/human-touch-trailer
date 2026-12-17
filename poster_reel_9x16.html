@@ -229,8 +229,7 @@
     boxGeo.setAttribute('aElev', new THREE.InstancedBufferAttribute(aElev, 1));
 
     const uniforms = {
-      uScanAlign: { value: 0.0 },
-      uSideBoost: { value: 1.0 },
+      uViewDir: { value: new THREE.Vector3(0, 0.2, 1).normalize() },
     };
 
     const mat = new THREE.ShaderMaterial({
@@ -239,8 +238,6 @@
         attribute vec2 aGridPos;
         attribute float aElev;
 
-        uniform float uScanAlign;
-
         varying vec3 vNormal;
         varying float vSideU;
         varying float vWorldY;
@@ -248,13 +245,12 @@
 
         void main() {
           float h = max(1.0, aElev * ${MAX_PEAK.toFixed(1)});
-          // Seal subpixel seams smoothly at top-down QR settle
-          float xyScale = mix(0.998, 1.004, uScanAlign);
 
+          // Constant crisp 1.001 footprint: zero size pop during settle, zero seams in 2D QR!
           vec3 pos = vec3(
-            aGridPos.x + position.x * xyScale,
+            aGridPos.x + position.x * 1.001,
             position.y * h,
-            aGridPos.y + position.z * xyScale
+            aGridPos.y + position.z * 1.001
           );
 
           vNormal = normalize(normal);
@@ -266,8 +262,7 @@
         }
       `,
       fragmentShader: /* glsl */`
-        uniform float uScanAlign;
-        uniform float uSideBoost;
+        uniform vec3 uViewDir;
 
         varying vec3 vNormal;
         varying float vSideU;
@@ -278,37 +273,47 @@
         const vec3 WHITE  = vec3(1.0);
 
         void main() {
-          // Top cap: 100% pure flat #FFFFFF (authentic 1-bit QR pixel!)
+          // Top cap is ALWAYS 100% pure flat #FFFFFF (innate 1-bit pixel rooftop -> exact 2D QR!)
           if (vNormal.y > 0.5) {
             gl_FragColor = vec4(WHITE, 1.0);
             return;
           }
 
-          // Bold, high-contrast strokes so side profile reads unmistakably strong on mobile!
+          // Innate physical optics on vertical walls (NO fake color flash, NO timer fade!):
+          //   - faceVis = how directly this wall faces the orthographic camera (0 when edge-on at zenith)
+          //   - roofVis = how open the horizontal +Y white roof is (uViewDir.y = cos(polar))
+          float faceVis = abs(dot(vNormal, uViewDir));
+          float roofVis = clamp(uViewDir.y, 0.0, 1.0);
+
+          // Grazing-angle attenuation: naturally slims and retires strokes as walls turn edge-on
+          // (prevents dense moire at grazing horizontal angles AND lets cobalt walls telescope
+          // silently behind pure white rooftops as the camera reaches top-down zenith!)
+          float edgeAtten = smoothstep(0.03, 0.34, faceVis);
+
           float fwU = max(fwidth(vSideU), 0.004);
           float fwY = max(fwidth(vWorldY), 0.035);
 
-          // Bold vertical architectural edges (~2.1 screen px + min object-space thickness)
+          // Bold crisp vertical architectural edges when broadside, naturally slimming near edge-on
           float dU = min(vSideU, 1.0 - vSideU);
-          float vWidth = max(fwU * 2.05, 0.085);
-          float vertEdge = 1.0 - smoothstep(vWidth * 0.45, vWidth, dU);
+          float vWidth = max(fwU * 1.95, 0.078) * mix(0.45, 1.0, edgeAtten);
+          float vertEdge = (1.0 - smoothstep(vWidth * 0.40, vWidth, dU)) * edgeAtten;
 
-          // Bold crisp silhouette roofline right where each vertical wall meets its white roof
-          // (makes the terraced alpine peak pop at low side-profile angles, with ZERO mid-wall stripes!)
-          float topWidth = max(fwY * 2.25, 0.22);
-          float topRim = (1.0 - smoothstep(topWidth * 0.45, topWidth, vColH - vWorldY)) * uSideBoost;
+          // Roofline rim: reinforces the white roof silhouette ONLY while the physical +Y white
+          // roof is foreshortened thin in side profile (roofVis small), handing off seamlessly
+          // to the real +Y white rooftop once elevation opens up — zero mid-wall stripes!
+          float rimNeed = smoothstep(0.58, 0.22, roofVis);
+          float topWidth = max(fwY * 2.15, 0.20);
+          float topRim = (1.0 - smoothstep(topWidth * 0.40, topWidth, vColH - vWorldY)) * rimNeed * smoothstep(0.04, 0.22, faceVis);
 
-          // Bold crisp horizontal baseline strictly at ground level (y = 0)
-          float gndWidth = max(fwY * 2.40, 0.28);
-          float groundLine = 1.0 - smoothstep(gndWidth * 0.45, gndWidth, vWorldY);
+          // Crisp horizontal ground-level baseline strictly at y = 0 (naturally retires at zenith)
+          float gndWidth = max(fwY * 2.30, 0.24);
+          float groundLine = (1.0 - smoothstep(gndWidth * 0.40, gndWidth, vWorldY)) * smoothstep(0.04, 0.28, faceVis);
 
-          // Strong pure-white contrast across both cardinal wall directions (never weak/washed-out)
-          float facing = (vNormal.x > 0.5 || vNormal.z > 0.5) ? 1.0 : 0.84;
-          float wire = max(max(vertEdge * facing, topRim), groundLine);
+          // Bold pure-white contrast on facing walls; cobalt wall body matches poster bg seamlessly!
+          float strokeStrength = mix(0.76, 1.0, smoothstep(0.25, 0.78, faceVis));
+          float wire = max(max(vertEdge * strokeStrength, topRim), groundLine);
 
-          vec3 col = mix(COBALT, WHITE, wire * (1.0 - uScanAlign));
-          // Blend side cleanly into white right at zenith to eliminate any 1px edge fringe
-          col = mix(col, WHITE, smoothstep(0.78, 1.0, uScanAlign));
+          vec3 col = mix(COBALT, WHITE, wire);
           gl_FragColor = vec4(col, 1.0);
         }
       `,
@@ -346,17 +351,19 @@
       return 3 * mt * mt * t * p1y + 3 * mt * t * t * p2y + t * t * t;
     }
 
+    // Staggered 1-second poster reveal, overlapping gently with the final 0.18s velvet landing
     const revealElements = [
-      { el: document.getElementById('el-mit'),     t0: 4.00, t1: 4.44, dy: -8 },
-      { el: document.getElementById('el-aha'),     t0: 4.06, t1: 4.48, dy: -8 },
-      { el: document.getElementById('el-title'),   t0: 4.04, t1: 4.52, dy: 14 },
-      { el: document.getElementById('el-sub1'),    t0: 4.24, t1: 4.70, dy: 12 },
-      { el: document.getElementById('el-sub2'),    t0: 4.38, t1: 4.82, dy: 12 },
-      { el: document.getElementById('el-sponsor'), t0: 4.56, t1: 5.00, dy: 10 },
+      { el: document.getElementById('el-mit'),     t0: 3.84, t1: 4.32, dy: -6 },
+      { el: document.getElementById('el-aha'),     t0: 3.90, t1: 4.38, dy: -6 },
+      { el: document.getElementById('el-title'),   t0: 3.88, t1: 4.42, dy: 12 },
+      { el: document.getElementById('el-sub1'),    t0: 4.10, t1: 4.62, dy: 10 },
+      { el: document.getElementById('el-sub2'),    t0: 4.26, t1: 4.76, dy: 10 },
+      { el: document.getElementById('el-sponsor'), t0: 4.46, t1: 4.96, dy: 8 },
     ];
 
     const CAM_DIST = 420.0;
     const sph = new THREE.Spherical();
+    const viewDirTmp = new THREE.Vector3();
 
     function applyTimeline(t) {
       // =======================================================================
@@ -395,12 +402,11 @@
       camera.position.setFromSpherical(sph).add(lookTarget);
       camera.lookAt(lookTarget);
 
-      const polarDeg = THREE.MathUtils.radToDeg(polar);
-      const scanAlign = smoothstep(14.0, 1.0, polarDeg);
-      uniforms.uScanAlign.value = scanAlign;
-      uniforms.uSideBoost.value = smoothstep(24.0, 62.0, polarDeg);
+      // Feed exact orthographic view vector to shader — drives all optical transitions naturally!
+      viewDirTmp.copy(camera.position).sub(lookTarget).normalize();
+      uniforms.uViewDir.value.copy(viewDirTmp);
 
-      // 4.00s -> 5.00s: Staggered poster typography & logo reveals
+      // Staggered poster typography & logo reveals
       for (const item of revealElements) {
         const p = clamp01((t - item.t0) / (item.t1 - item.t0));
         const e = easeOutExpo(p);

@@ -1,0 +1,1502 @@
+{
+  "connectors": [
+    {
+      "slug": "c01_sarah_ai_is",
+      "category": "connectors",
+      "word": "AI is",
+      "speaker": "Sarah",
+      "voice_id": "EXAVITQu4vr4xnSDxMaL",
+      "profile": "F / American / warm",
+      "text": "AI is",
+      "file": "audio/raw/words/connectors/c01_sarah_ai_is.mp3",
+      "duration": 0.8824,
+      "speech_start": 0.0,
+      "speech_end": 0.882,
+      "words": {
+        "ai": [
+          0.0,
+          0.372
+        ],
+        "is": [
+          0.453,
+          0.882
+        ]
+      },
+      "f0_hz": 192.6,
+      "peak_offset": 0.062
+    },
+    {
+      "slug": "c02_sarah_is_human",
+      "category": "connectors",
+      "word": "is human",
+      "speaker": "Sarah",
+      "voice_id": "EXAVITQu4vr4xnSDxMaL",
+      "profile": "F / American / warm",
+      "text": "is human.",
+      "file": "audio/raw/words/connectors/c02_sarah_is_human.mp3",
+      "duration": 0.9288,
+      "speech_start": 0.0,
+      "speech_end": 0.639,
+      "words": {
+        "is": [
+          0.0,
+          0.174
+        ],
+        "human": [
+          0.232,
+          0.639
+        ]
+      },
+      "f0_hz": 241.0,
+      "peak_offset": 0.057
+    },
+    {
+      "slug": "c03_lily_ai_is",
+      "category": "connectors",
+      "word": "AI is",
+      "speaker": "Lily",
+      "voice_id": "pFZP5JQG7iQjIQuC4Bku",
+      "profile": "F / British / velvety",
+      "text": "AI is",
+      "file": "audio/raw/words/connectors/c03_lily_ai_is.mp3",
+      "duration": 0.8824,
+      "speech_start": 0.0,
+      "speech_end": 0.882,
+      "words": {
+        "ai": [
+          0.0,
+          0.348
+        ],
+        "is": [
+          0.406,
+          0.882
+        ]
+      },
+      "f0_hz": 215.1,
+      "peak_offset": 0.041
+    },
+    {
+      "slug": "c04_lily_is_human",
+      "category": "connectors",
+      "word": "is human",
+      "speaker": "Lily",
+      "voice_id": "pFZP5JQG7iQjIQuC4Bku",
+      "profile": "F / British / velvety",
+      "text": "is human.",
+      "file": "audio/raw/words/connectors/c04_lily_is_human.mp3",
+      "duration": 0.9288,
+      "speech_start": 0.0,
+      "speech_end": 0.615,
+      "words": {
+        "is": [
+          0.0,
+          0.186
+        ],
+        "human": [
+          0.244,
+          0.615
+        ]
+      },
+      "f0_hz": 172.9,
+      "peak_offset": 0.083
+    },
+    {
+      "slug": "c05_brian_ai_is",
+      "category": "connectors",
+      "word": "AI is",
+      "speaker": "Brian",
+      "voice_id": "nPczCjzI2devNBz1zQrb",
+      "profile": "M / American / baritone",
+      "text": "AI is",
+      "file": "audio/raw/words/connectors/c05_brian_ai_is.mp3",
+      "duration": 1.0681,
+      "speech_start": 0.0,
+      "speech_end": 1.068,
+      "words": {
+        "ai": [
+          0.0,
+          0.43
+        ],
+        "is": [
+          0.499,
+          1.068
+        ]
+      },
+      "f0_hz": 132.4,
+      "peak_offset": 0.035
+    },
+    {
+      "slug": "c06_brian_is_human",
+      "category": "connectors",
+      "word": "is human",
+      "speaker": "Brian",
+      "voice_id": "nPczCjzI2devNBz1zQrb",
+      "profile": "M / American / baritone",
+      "text": "is human.",
+      "file": "audio/raw/words/connectors/c06_brian_is_human.mp3",
+      "duration": 0.9752,
+      "speech_start": 0.0,
+      "speech_end": 0.546,
+      "words": {
+        "is": [
+          0.0,
+          0.163
+        ],
+        "human": [
+          0.209,
+          0.546
+        ]
+      },
+      "f0_hz": 93.0,
+      "peak_offset": 0.269
+    }
+  ],
+  "adjectives": [
+    {
+      "slug": "adj01_fast",
+      "category": "adjectives",
+      "word": "Fast",
+      "speaker": "Charlie",
+      "voice_id": "IKne3meq5aSn9XLyUdCD",
+      "profile": "M / Australian / energetic",
+      "text": "Fast.",
+      "file": "audio/raw/words/adjectives/adj01_fast.mp3",
+      "duration": 0.6037,
+      "speech_start": 0.0,
+      "speech_end": 0.441,
+      "words": {
+        "fast": [
+          0.0,
+          0.441
+        ]
+      },
+      "f0_hz": 118.5,
+      "peak_offset": 0.145
+    },
+    {
+      "slug": "adj20_instant",
+      "category": "adjectives",
+      "word": "Instant",
+      "speaker": "Alice",
+      "voice_id": "Xb7hH8MSUJpSbSDYk0k2",
+      "profile": "F / British / crisp",
+      "text": "Instant.",
+      "file": "audio/raw/words/adjectives/adj20_instant.mp3",
+      "duration": 0.9288,
+      "speech_start": 0.0,
+      "speech_end": 0.639,
+      "words": {
+        "instant": [
+          0.0,
+          0.639
+        ]
+      },
+      "f0_hz": 195.1,
+      "peak_offset": 0.362
+    },
+    {
+      "slug": "adj02_precise",
+      "category": "adjectives",
+      "word": "Precise",
+      "speaker": "George",
+      "voice_id": "JBFqnCBsd6RMkjVDRZzb",
+      "profile": "M / British / warm",
+      "text": "Precise.",
+      "file": "audio/raw/words/adjectives/adj02_precise.mp3",
+      "duration": 0.9288,
+      "speech_start": 0.0,
+      "speech_end": 0.604,
+      "words": {
+        "precise": [
+          0.0,
+          0.604
+        ]
+      },
+      "f0_hz": 150.5,
+      "peak_offset": 0.129
+    },
+    {
+      "slug": "adj03_logical",
+      "category": "adjectives",
+      "word": "Logical",
+      "speaker": "Bill",
+      "voice_id": "pqHfZKP75CvOlQylNhV4",
+      "profile": "M / American / elder",
+      "text": "Logical.",
+      "file": "audio/raw/words/adjectives/adj03_logical.mp3",
+      "duration": 0.9288,
+      "speech_start": 0.0,
+      "speech_end": 0.592,
+      "words": {
+        "logical": [
+          0.0,
+          0.592
+        ]
+      },
+      "f0_hz": 128.2,
+      "peak_offset": 0.152
+    },
+    {
+      "slug": "adj19_silent",
+      "category": "adjectives",
+      "word": "Silent",
+      "speaker": "Ren",
+      "voice_id": "Z7x6vTWwfdHCalSvpKNn",
+      "profile": "M / Japanese / serene deep",
+      "text": "Silent.",
+      "file": "audio/raw/words/adjectives/adj19_silent.mp3",
+      "duration": 0.8359,
+      "speech_start": 0.0,
+      "speech_end": 0.534,
+      "words": {
+        "silent": [
+          0.0,
+          0.534
+        ]
+      },
+      "f0_hz": 85.5,
+      "peak_offset": 0.152
+    },
+    {
+      "slug": "adj21_electric",
+      "category": "adjectives",
+      "word": "Electric",
+      "speaker": "Charlie",
+      "voice_id": "IKne3meq5aSn9XLyUdCD",
+      "profile": "M / Australian / energetic",
+      "text": "Electric.",
+      "file": "audio/raw/words/adjectives/adj21_electric.mp3",
+      "duration": 0.9288,
+      "speech_start": 0.0,
+      "speech_end": 0.604,
+      "words": {
+        "electric": [
+          0.0,
+          0.604
+        ]
+      },
+      "f0_hz": 137.0,
+      "peak_offset": 0.414
+    },
+    {
+      "slug": "adj04_vast",
+      "category": "adjectives",
+      "word": "Vast",
+      "speaker": "Ryan",
+      "voice_id": "NOUqdwPiNzHaOPOi4vC8",
+      "profile": "M / elder British / deep",
+      "text": "Vast.",
+      "file": "audio/raw/words/adjectives/adj04_vast.mp3",
+      "duration": 0.6502,
+      "speech_start": 0.0,
+      "speech_end": 0.464,
+      "words": {
+        "vast": [
+          0.0,
+          0.464
+        ]
+      },
+      "f0_hz": 102.1,
+      "peak_offset": 0.096
+    },
+    {
+      "slug": "adj05_tireless",
+      "category": "adjectives",
+      "word": "Tireless",
+      "speaker": "Alice",
+      "voice_id": "Xb7hH8MSUJpSbSDYk0k2",
+      "profile": "F / British / crisp",
+      "text": "Tireless.",
+      "file": "audio/raw/words/adjectives/adj05_tireless.mp3",
+      "duration": 0.9752,
+      "speech_start": 0.0,
+      "speech_end": 0.627,
+      "words": {
+        "tireless": [
+          0.0,
+          0.627
+        ]
+      },
+      "f0_hz": 279.1,
+      "peak_offset": 0.313
+    },
+    {
+      "slug": "adj06_sharp",
+      "category": "adjectives",
+      "word": "Sharp",
+      "speaker": "Lucky Chan",
+      "voice_id": "R5E9sH7cGUEbuu7YE7K7",
+      "profile": "M / Hong Kong Cantonese",
+      "text": "Sharp.",
+      "file": "audio/raw/words/adjectives/adj06_sharp.mp3",
+      "duration": 0.6502,
+      "speech_start": 0.0,
+      "speech_end": 0.36,
+      "words": {
+        "sharp": [
+          0.0,
+          0.36
+        ]
+      },
+      "f0_hz": 162.7,
+      "peak_offset": 0.227
+    },
+    {
+      "slug": "adj07_endless",
+      "category": "adjectives",
+      "word": "Endless",
+      "speaker": "River",
+      "voice_id": "SAz9YHcvj6GT2YYXdXww",
+      "profile": "N / American / relaxed",
+      "text": "Endless.",
+      "file": "audio/raw/words/adjectives/adj07_endless.mp3",
+      "duration": 0.7895,
+      "speech_start": 0.0,
+      "speech_end": 0.464,
+      "words": {
+        "endless": [
+          0.0,
+          0.464
+        ]
+      },
+      "f0_hz": 145.1,
+      "peak_offset": 0.075
+    },
+    {
+      "slug": "adj22_infinite",
+      "category": "adjectives",
+      "word": "Infinite",
+      "speaker": "George",
+      "voice_id": "JBFqnCBsd6RMkjVDRZzb",
+      "profile": "M / British / warm",
+      "text": "Infinite.",
+      "file": "audio/raw/words/adjectives/adj22_infinite.mp3",
+      "duration": 0.8359,
+      "speech_start": 0.0,
+      "speech_end": 0.569,
+      "words": {
+        "infinite": [
+          0.0,
+          0.569
+        ]
+      },
+      "f0_hz": 155.8,
+      "peak_offset": 0.066
+    },
+    {
+      "slug": "adj23_awake",
+      "category": "adjectives",
+      "word": "Awake",
+      "speaker": "Jessica",
+      "voice_id": "cgSgspJ2msm6clMCkdW9",
+      "profile": "F / American / bright warm",
+      "text": "Awake.",
+      "file": "audio/raw/words/adjectives/adj23_awake.mp3",
+      "duration": 0.7895,
+      "speech_start": 0.0,
+      "speech_end": 0.511,
+      "words": {
+        "awake": [
+          0.0,
+          0.511
+        ]
+      },
+      "f0_hz": 197.8,
+      "peak_offset": 0.061
+    },
+    {
+      "slug": "adj08_curious",
+      "category": "adjectives",
+      "word": "Curious",
+      "speaker": "Sarah",
+      "voice_id": "EXAVITQu4vr4xnSDxMaL",
+      "profile": "F / American / warm",
+      "text": "Curious.",
+      "file": "audio/raw/words/adjectives/adj08_curious.mp3",
+      "duration": 0.8824,
+      "speech_start": 0.0,
+      "speech_end": 0.615,
+      "words": {
+        "curious": [
+          0.0,
+          0.615
+        ]
+      },
+      "f0_hz": 190.1,
+      "peak_offset": 0.154
+    },
+    {
+      "slug": "adj09_searching",
+      "category": "adjectives",
+      "word": "Searching",
+      "speaker": "Ren",
+      "voice_id": "Z7x6vTWwfdHCalSvpKNn",
+      "profile": "M / Japanese / serene deep",
+      "text": "Searching.",
+      "file": "audio/raw/words/adjectives/adj09_searching.mp3",
+      "duration": 0.743,
+      "speech_start": 0.0,
+      "speech_end": 0.464,
+      "words": {
+        "searching": [
+          0.0,
+          0.464
+        ]
+      },
+      "f0_hz": 96.3,
+      "peak_offset": 0.145
+    },
+    {
+      "slug": "adj24_wandering",
+      "category": "adjectives",
+      "word": "Wandering",
+      "speaker": "River",
+      "voice_id": "SAz9YHcvj6GT2YYXdXww",
+      "profile": "N / American / relaxed",
+      "text": "Wandering.",
+      "file": "audio/raw/words/adjectives/adj24_wandering.mp3",
+      "duration": 0.7895,
+      "speech_start": 0.0,
+      "speech_end": 0.557,
+      "words": {
+        "wandering": [
+          0.0,
+          0.557
+        ]
+      },
+      "f0_hz": 155.3,
+      "peak_offset": 0.129
+    },
+    {
+      "slug": "adj10_learning",
+      "category": "adjectives",
+      "word": "Learning",
+      "speaker": "Kanna Fuji",
+      "voice_id": "2p4TIqCFIW0l01AUiQLA",
+      "profile": "F / Japanese / elegant",
+      "text": "Learning.",
+      "file": "audio/raw/words/adjectives/adj10_learning.mp3",
+      "duration": 0.8824,
+      "speech_start": 0.0,
+      "speech_end": 0.499,
+      "words": {
+        "learning": [
+          0.0,
+          0.499
+        ]
+      },
+      "f0_hz": 230.9,
+      "peak_offset": 0.157
+    },
+    {
+      "slug": "adj11_dreaming",
+      "category": "adjectives",
+      "word": "Dreaming",
+      "speaker": "Emmaline",
+      "voice_id": "nDJIICjR9zfJExIFeSCN",
+      "profile": "F / youth British / bright",
+      "text": "Dreaming.",
+      "file": "audio/raw/words/adjectives/adj11_dreaming.mp3",
+      "duration": 0.7895,
+      "speech_start": 0.0,
+      "speech_end": 0.511,
+      "words": {
+        "dreaming": [
+          0.0,
+          0.511
+        ]
+      },
+      "f0_hz": 260.9,
+      "peak_offset": 0.162
+    },
+    {
+      "slug": "adj12_listening",
+      "category": "adjectives",
+      "word": "Listening",
+      "speaker": "Jane",
+      "voice_id": "0Aj540a9UWvQPWdx9Zq4",
+      "profile": "F / Taiwan Mandarin / calm",
+      "text": "Listening.",
+      "file": "audio/raw/words/adjectives/adj12_listening.mp3",
+      "duration": 0.8359,
+      "speech_start": 0.0,
+      "speech_end": 0.476,
+      "words": {
+        "listening": [
+          0.0,
+          0.476
+        ]
+      },
+      "f0_hz": 190.1,
+      "peak_offset": 0.292
+    },
+    {
+      "slug": "adj25_hopeful",
+      "category": "adjectives",
+      "word": "Hopeful",
+      "speaker": "Emmaline",
+      "voice_id": "nDJIICjR9zfJExIFeSCN",
+      "profile": "F / youth British / bright",
+      "text": "Hopeful.",
+      "file": "audio/raw/words/adjectives/adj25_hopeful.mp3",
+      "duration": 0.6966,
+      "speech_start": 0.0,
+      "speech_end": 0.511,
+      "words": {
+        "hopeful": [
+          0.0,
+          0.511
+        ]
+      },
+      "f0_hz": 249.2,
+      "peak_offset": 0.143
+    },
+    {
+      "slug": "adj26_patient",
+      "category": "adjectives",
+      "word": "Patient",
+      "speaker": "Bill",
+      "voice_id": "pqHfZKP75CvOlQylNhV4",
+      "profile": "M / American / elder",
+      "text": "Patient.",
+      "file": "audio/raw/words/adjectives/adj26_patient.mp3",
+      "duration": 0.8824,
+      "speech_start": 0.0,
+      "speech_end": 0.569,
+      "words": {
+        "patient": [
+          0.0,
+          0.569
+        ]
+      },
+      "f0_hz": 119.5,
+      "peak_offset": 0.127
+    },
+    {
+      "slug": "adj13_fragile",
+      "category": "adjectives",
+      "word": "Fragile",
+      "speaker": "Amy",
+      "voice_id": "bhJUNIXWQQ94l8eI2VUf",
+      "profile": "F / Beijing Mandarin / gentle",
+      "text": "Fragile.",
+      "file": "audio/raw/words/adjectives/adj13_fragile.mp3",
+      "duration": 0.7895,
+      "speech_start": 0.0,
+      "speech_end": 0.511,
+      "words": {
+        "fragile": [
+          0.0,
+          0.511
+        ]
+      },
+      "f0_hz": 242.3,
+      "peak_offset": 0.136
+    },
+    {
+      "slug": "adj30_vulnerable",
+      "category": "adjectives",
+      "word": "Vulnerable",
+      "speaker": "Jane",
+      "voice_id": "0Aj540a9UWvQPWdx9Zq4",
+      "profile": "F / Taiwan Mandarin / calm",
+      "text": "Vulnerable.",
+      "file": "audio/raw/words/adjectives/adj30_vulnerable.mp3",
+      "duration": 0.8824,
+      "speech_start": 0.0,
+      "speech_end": 0.58,
+      "words": {
+        "vulnerable": [
+          0.0,
+          0.58
+        ]
+      },
+      "f0_hz": 186.9,
+      "peak_offset": 0.209
+    },
+    {
+      "slug": "adj27_gentle",
+      "category": "adjectives",
+      "word": "Gentle",
+      "speaker": "Kanna Fuji",
+      "voice_id": "2p4TIqCFIW0l01AUiQLA",
+      "profile": "F / Japanese / elegant",
+      "text": "Gentle.",
+      "file": "audio/raw/words/adjectives/adj27_gentle.mp3",
+      "duration": 0.7895,
+      "speech_start": 0.0,
+      "speech_end": 0.488,
+      "words": {
+        "gentle": [
+          0.0,
+          0.488
+        ]
+      },
+      "f0_hz": 213.0,
+      "peak_offset": 0.175
+    },
+    {
+      "slug": "adj28_honest",
+      "category": "adjectives",
+      "word": "Honest",
+      "speaker": "Ryan",
+      "voice_id": "NOUqdwPiNzHaOPOi4vC8",
+      "profile": "M / elder British / deep",
+      "text": "Honest.",
+      "file": "audio/raw/words/adjectives/adj28_honest.mp3",
+      "duration": 0.5573,
+      "speech_start": 0.0,
+      "speech_end": 0.441,
+      "words": {
+        "honest": [
+          0.0,
+          0.441
+        ]
+      },
+      "f0_hz": 87.8,
+      "peak_offset": 0.081
+    },
+    {
+      "slug": "adj29_brave",
+      "category": "adjectives",
+      "word": "Brave",
+      "speaker": "Lucky Chan",
+      "voice_id": "R5E9sH7cGUEbuu7YE7K7",
+      "profile": "M / Hong Kong Cantonese",
+      "text": "Brave.",
+      "file": "audio/raw/words/adjectives/adj29_brave.mp3",
+      "duration": 0.6502,
+      "speech_start": 0.0,
+      "speech_end": 0.383,
+      "words": {
+        "brave": [
+          0.0,
+          0.383
+        ]
+      },
+      "f0_hz": 139.1,
+      "peak_offset": 0.172
+    },
+    {
+      "slug": "adj14_tender",
+      "category": "adjectives",
+      "word": "Tender",
+      "speaker": "Lily",
+      "voice_id": "pFZP5JQG7iQjIQuC4Bku",
+      "profile": "F / British / velvety",
+      "text": "Tender.",
+      "file": "audio/raw/words/adjectives/adj14_tender.mp3",
+      "duration": 0.7895,
+      "speech_start": 0.0,
+      "speech_end": 0.476,
+      "words": {
+        "tender": [
+          0.0,
+          0.476
+        ]
+      },
+      "f0_hz": 200.5,
+      "peak_offset": 0.153
+    },
+    {
+      "slug": "adj15_warm",
+      "category": "adjectives",
+      "word": "Warm",
+      "speaker": "Brian",
+      "voice_id": "nPczCjzI2devNBz1zQrb",
+      "profile": "M / American / baritone",
+      "text": "Warm.",
+      "file": "audio/raw/words/adjectives/adj15_warm.mp3",
+      "duration": 0.8359,
+      "speech_start": 0.0,
+      "speech_end": 0.383,
+      "words": {
+        "warm": [
+          0.0,
+          0.383
+        ]
+      },
+      "f0_hz": 94.8,
+      "peak_offset": 0.151
+    },
+    {
+      "slug": "adj16_kind",
+      "category": "adjectives",
+      "word": "Kind",
+      "speaker": "Jessica",
+      "voice_id": "cgSgspJ2msm6clMCkdW9",
+      "profile": "F / American / bright warm",
+      "text": "Kind.",
+      "file": "audio/raw/words/adjectives/adj16_kind.mp3",
+      "duration": 0.6966,
+      "speech_start": 0.0,
+      "speech_end": 0.406,
+      "words": {
+        "kind": [
+          0.0,
+          0.406
+        ]
+      },
+      "f0_hz": 193.4,
+      "peak_offset": 0.149
+    },
+    {
+      "slug": "adj31_present",
+      "category": "adjectives",
+      "word": "Present",
+      "speaker": "Amy",
+      "voice_id": "bhJUNIXWQQ94l8eI2VUf",
+      "profile": "F / Beijing Mandarin / gentle",
+      "text": "Present.",
+      "file": "audio/raw/words/adjectives/adj31_present.mp3",
+      "duration": 0.7895,
+      "speech_start": 0.0,
+      "speech_end": 0.476,
+      "words": {
+        "present": [
+          0.0,
+          0.476
+        ]
+      },
+      "f0_hz": 249.2,
+      "peak_offset": 0.165
+    },
+    {
+      "slug": "adj17_alive",
+      "category": "adjectives",
+      "word": "Alive",
+      "speaker": "Sarah",
+      "voice_id": "EXAVITQu4vr4xnSDxMaL",
+      "profile": "F / American / warm",
+      "text": "Alive.",
+      "file": "audio/raw/words/adjectives/adj17_alive.mp3",
+      "duration": 0.7895,
+      "speech_start": 0.0,
+      "speech_end": 0.557,
+      "words": {
+        "alive": [
+          0.0,
+          0.557
+        ]
+      },
+      "f0_hz": 190.1,
+      "peak_offset": 0.049
+    },
+    {
+      "slug": "adj18_real",
+      "category": "adjectives",
+      "word": "Real",
+      "speaker": "Brian",
+      "voice_id": "nPczCjzI2devNBz1zQrb",
+      "profile": "M / American / baritone",
+      "text": "Real.",
+      "file": "audio/raw/words/adjectives/adj18_real.mp3",
+      "duration": 0.7895,
+      "speech_start": 0.0,
+      "speech_end": 0.395,
+      "words": {
+        "real": [
+          0.0,
+          0.395
+        ]
+      },
+      "f0_hz": 111.9,
+      "peak_offset": 0.142
+    },
+    {
+      "slug": "adj32_beloved",
+      "category": "adjectives",
+      "word": "Beloved",
+      "speaker": "Lily",
+      "voice_id": "pFZP5JQG7iQjIQuC4Bku",
+      "profile": "F / British / velvety",
+      "text": "Beloved.",
+      "file": "audio/raw/words/adjectives/adj32_beloved.mp3",
+      "duration": 0.7895,
+      "speech_start": 0.0,
+      "speech_end": 0.569,
+      "words": {
+        "beloved": [
+          0.0,
+          0.569
+        ]
+      },
+      "f0_hz": 172.3,
+      "peak_offset": 0.183
+    }
+  ],
+  "nouns": [
+    {
+      "slug": "n01_machine",
+      "category": "nouns",
+      "word": "Machine",
+      "speaker": "Charlie",
+      "voice_id": "IKne3meq5aSn9XLyUdCD",
+      "profile": "M / Australian / energetic",
+      "text": "Machine.",
+      "file": "audio/raw/words/nouns/n01_machine.mp3",
+      "duration": 0.8359,
+      "speech_start": 0.0,
+      "speech_end": 0.499,
+      "words": {
+        "machine": [
+          0.0,
+          0.499
+        ]
+      },
+      "f0_hz": 270.6,
+      "peak_offset": 0.096
+    },
+    {
+      "slug": "n19_circuit",
+      "category": "nouns",
+      "word": "Circuit",
+      "speaker": "Alice",
+      "voice_id": "Xb7hH8MSUJpSbSDYk0k2",
+      "profile": "F / British / crisp",
+      "text": "Circuit.",
+      "file": "audio/raw/words/nouns/n19_circuit.mp3",
+      "duration": 0.9752,
+      "speech_start": 0.0,
+      "speech_end": 0.65,
+      "words": {
+        "circuit": [
+          0.0,
+          0.65
+        ]
+      },
+      "f0_hz": 167.0,
+      "peak_offset": 0.145
+    },
+    {
+      "slug": "n02_computer",
+      "category": "nouns",
+      "word": "Computer",
+      "speaker": "George",
+      "voice_id": "JBFqnCBsd6RMkjVDRZzb",
+      "profile": "M / British / warm",
+      "text": "Computer.",
+      "file": "audio/raw/words/nouns/n02_computer.mp3",
+      "duration": 0.9752,
+      "speech_start": 0.0,
+      "speech_end": 0.639,
+      "words": {
+        "computer": [
+          0.0,
+          0.639
+        ]
+      },
+      "f0_hz": 164.6,
+      "peak_offset": 0.131
+    },
+    {
+      "slug": "n20_algorithm",
+      "category": "nouns",
+      "word": "Algorithm",
+      "speaker": "Ryan",
+      "voice_id": "NOUqdwPiNzHaOPOi4vC8",
+      "profile": "M / elder British / deep",
+      "text": "Algorithm.",
+      "file": "audio/raw/words/nouns/n20_algorithm.mp3",
+      "duration": 0.743,
+      "speech_start": 0.0,
+      "speech_end": 0.58,
+      "words": {
+        "algorithm": [
+          0.0,
+          0.58
+        ]
+      },
+      "f0_hz": 79.3,
+      "peak_offset": 0.117
+    },
+    {
+      "slug": "n03_code",
+      "category": "nouns",
+      "word": "Code",
+      "speaker": "Bill",
+      "voice_id": "pqHfZKP75CvOlQylNhV4",
+      "profile": "M / American / elder",
+      "text": "Code.",
+      "file": "audio/raw/words/nouns/n03_code.mp3",
+      "duration": 0.7895,
+      "speech_start": 0.0,
+      "speech_end": 0.464,
+      "words": {
+        "code": [
+          0.0,
+          0.464
+        ]
+      },
+      "f0_hz": 140.4,
+      "peak_offset": 0.161
+    },
+    {
+      "slug": "n21_wire",
+      "category": "nouns",
+      "word": "Wire",
+      "speaker": "Charlie",
+      "voice_id": "IKne3meq5aSn9XLyUdCD",
+      "profile": "M / Australian / energetic",
+      "text": "Wire.",
+      "file": "audio/raw/words/nouns/n21_wire.mp3",
+      "duration": 0.6037,
+      "speech_start": 0.0,
+      "speech_end": 0.43,
+      "words": {
+        "wire": [
+          0.0,
+          0.43
+        ]
+      },
+      "f0_hz": 124.2,
+      "peak_offset": 0.194
+    },
+    {
+      "slug": "n04_signal",
+      "category": "nouns",
+      "word": "Signal",
+      "speaker": "Alice",
+      "voice_id": "Xb7hH8MSUJpSbSDYk0k2",
+      "profile": "F / British / crisp",
+      "text": "Signal.",
+      "file": "audio/raw/words/nouns/n04_signal.mp3",
+      "duration": 0.8359,
+      "speech_start": 0.0,
+      "speech_end": 0.511,
+      "words": {
+        "signal": [
+          0.0,
+          0.511
+        ]
+      },
+      "f0_hz": 267.3,
+      "peak_offset": 0.322
+    },
+    {
+      "slug": "n05_tool",
+      "category": "nouns",
+      "word": "Tool",
+      "speaker": "Ryan",
+      "voice_id": "NOUqdwPiNzHaOPOi4vC8",
+      "profile": "M / elder British / deep",
+      "text": "Tool.",
+      "file": "audio/raw/words/nouns/n05_tool.mp3",
+      "duration": 0.5573,
+      "speech_start": 0.0,
+      "speech_end": 0.395,
+      "words": {
+        "tool": [
+          0.0,
+          0.395
+        ]
+      },
+      "f0_hz": 112.8,
+      "peak_offset": 0.12
+    },
+    {
+      "slug": "n06_engine",
+      "category": "nouns",
+      "word": "Engine",
+      "speaker": "Lucky Chan",
+      "voice_id": "R5E9sH7cGUEbuu7YE7K7",
+      "profile": "M / Hong Kong Cantonese",
+      "text": "Engine.",
+      "file": "audio/raw/words/nouns/n06_engine.mp3",
+      "duration": 0.6502,
+      "speech_start": 0.0,
+      "speech_end": 0.383,
+      "words": {
+        "engine": [
+          0.0,
+          0.383
+        ]
+      },
+      "f0_hz": 147.5,
+      "peak_offset": 0.077
+    },
+    {
+      "slug": "n22_spark",
+      "category": "nouns",
+      "word": "Spark",
+      "speaker": "Jessica",
+      "voice_id": "cgSgspJ2msm6clMCkdW9",
+      "profile": "F / American / bright warm",
+      "text": "Spark.",
+      "file": "audio/raw/words/nouns/n22_spark.mp3",
+      "duration": 0.7895,
+      "speech_start": 0.0,
+      "speech_end": 0.453,
+      "words": {
+        "spark": [
+          0.0,
+          0.453
+        ]
+      },
+      "f0_hz": 86.1,
+      "peak_offset": 0.201
+    },
+    {
+      "slug": "n23_lens",
+      "category": "nouns",
+      "word": "Lens",
+      "speaker": "River",
+      "voice_id": "SAz9YHcvj6GT2YYXdXww",
+      "profile": "N / American / relaxed",
+      "text": "Lens.",
+      "file": "audio/raw/words/nouns/n23_lens.mp3",
+      "duration": 0.6966,
+      "speech_start": 0.0,
+      "speech_end": 0.395,
+      "words": {
+        "lens": [
+          0.0,
+          0.395
+        ]
+      },
+      "f0_hz": 81.5,
+      "peak_offset": 0.129
+    },
+    {
+      "slug": "n07_mirror",
+      "category": "nouns",
+      "word": "Mirror",
+      "speaker": "River",
+      "voice_id": "SAz9YHcvj6GT2YYXdXww",
+      "profile": "N / American / relaxed",
+      "text": "Mirror.",
+      "file": "audio/raw/words/nouns/n07_mirror.mp3",
+      "duration": 0.6966,
+      "speech_start": 0.0,
+      "speech_end": 0.418,
+      "words": {
+        "mirror": [
+          0.0,
+          0.418
+        ]
+      },
+      "f0_hz": 180.7,
+      "peak_offset": 0.184
+    },
+    {
+      "slug": "n24_bridge",
+      "category": "nouns",
+      "word": "Bridge",
+      "speaker": "Brian",
+      "voice_id": "nPczCjzI2devNBz1zQrb",
+      "profile": "M / American / baritone",
+      "text": "Bridge.",
+      "file": "audio/raw/words/nouns/n24_bridge.mp3",
+      "duration": 0.9288,
+      "speech_start": 0.0,
+      "speech_end": 0.511,
+      "words": {
+        "bridge": [
+          0.0,
+          0.511
+        ]
+      },
+      "f0_hz": 103.3,
+      "peak_offset": 0.11
+    },
+    {
+      "slug": "n25_echo",
+      "category": "nouns",
+      "word": "Echo",
+      "speaker": "Jane",
+      "voice_id": "0Aj540a9UWvQPWdx9Zq4",
+      "profile": "F / Taiwan Mandarin / calm",
+      "text": "Echo.",
+      "file": "audio/raw/words/nouns/n25_echo.mp3",
+      "duration": 0.743,
+      "speech_start": 0.0,
+      "speech_end": 0.383,
+      "words": {
+        "echo": [
+          0.0,
+          0.383
+        ]
+      },
+      "f0_hz": 172.3,
+      "peak_offset": 0.099
+    },
+    {
+      "slug": "n08_voice",
+      "category": "nouns",
+      "word": "Voice",
+      "speaker": "Kanna Fuji",
+      "voice_id": "2p4TIqCFIW0l01AUiQLA",
+      "profile": "F / Japanese / elegant",
+      "text": "Voice.",
+      "file": "audio/raw/words/nouns/n08_voice.mp3",
+      "duration": 0.743,
+      "speech_start": 0.0,
+      "speech_end": 0.499,
+      "words": {
+        "voice": [
+          0.0,
+          0.499
+        ]
+      },
+      "f0_hz": 217.2,
+      "peak_offset": 0.13
+    },
+    {
+      "slug": "n09_guide",
+      "category": "nouns",
+      "word": "Guide",
+      "speaker": "Ren",
+      "voice_id": "Z7x6vTWwfdHCalSvpKNn",
+      "profile": "M / Japanese / serene deep",
+      "text": "Guide.",
+      "file": "audio/raw/words/nouns/n09_guide.mp3",
+      "duration": 0.8359,
+      "speech_start": 0.0,
+      "speech_end": 0.522,
+      "words": {
+        "guide": [
+          0.0,
+          0.522
+        ]
+      },
+      "f0_hz": 98.0,
+      "peak_offset": 0.157
+    },
+    {
+      "slug": "n26_muse",
+      "category": "nouns",
+      "word": "Muse",
+      "speaker": "Kanna Fuji",
+      "voice_id": "2p4TIqCFIW0l01AUiQLA",
+      "profile": "F / Japanese / elegant",
+      "text": "Muse.",
+      "file": "audio/raw/words/nouns/n26_muse.mp3",
+      "duration": 0.6502,
+      "speech_start": 0.0,
+      "speech_end": 0.511,
+      "words": {
+        "muse": [
+          0.0,
+          0.511
+        ]
+      },
+      "f0_hz": 193.4,
+      "peak_offset": 0.187
+    },
+    {
+      "slug": "n10_teacher",
+      "category": "nouns",
+      "word": "Teacher",
+      "speaker": "Jane",
+      "voice_id": "0Aj540a9UWvQPWdx9Zq4",
+      "profile": "F / Taiwan Mandarin / calm",
+      "text": "Teacher.",
+      "file": "audio/raw/words/nouns/n10_teacher.mp3",
+      "duration": 0.7895,
+      "speech_start": 0.0,
+      "speech_end": 0.453,
+      "words": {
+        "teacher": [
+          0.0,
+          0.453
+        ]
+      },
+      "f0_hz": 108.4,
+      "peak_offset": 0.273
+    },
+    {
+      "slug": "n27_ally",
+      "category": "nouns",
+      "word": "Ally",
+      "speaker": "Lucky Chan",
+      "voice_id": "R5E9sH7cGUEbuu7YE7K7",
+      "profile": "M / Hong Kong Cantonese",
+      "text": "Ally.",
+      "file": "audio/raw/words/nouns/n27_ally.mp3",
+      "duration": 0.6037,
+      "speech_start": 0.0,
+      "speech_end": 0.337,
+      "words": {
+        "ally": [
+          0.0,
+          0.337
+        ]
+      },
+      "f0_hz": 113.1,
+      "peak_offset": 0.112
+    },
+    {
+      "slug": "n11_partner",
+      "category": "nouns",
+      "word": "Partner",
+      "speaker": "Jessica",
+      "voice_id": "cgSgspJ2msm6clMCkdW9",
+      "profile": "F / American / bright warm",
+      "text": "Partner.",
+      "file": "audio/raw/words/nouns/n11_partner.mp3",
+      "duration": 0.743,
+      "speech_start": 0.0,
+      "speech_end": 0.406,
+      "words": {
+        "partner": [
+          0.0,
+          0.406
+        ]
+      },
+      "f0_hz": 169.0,
+      "peak_offset": 0.133
+    },
+    {
+      "slug": "n12_neighbor",
+      "category": "nouns",
+      "word": "Neighbor",
+      "speaker": "Bill",
+      "voice_id": "pqHfZKP75CvOlQylNhV4",
+      "profile": "M / American / elder",
+      "text": "Neighbor.",
+      "file": "audio/raw/words/nouns/n12_neighbor.mp3",
+      "duration": 0.743,
+      "speech_start": 0.0,
+      "speech_end": 0.441,
+      "words": {
+        "neighbor": [
+          0.0,
+          0.441
+        ]
+      },
+      "f0_hz": 148.0,
+      "peak_offset": 0.212
+    },
+    {
+      "slug": "n28_confidant",
+      "category": "nouns",
+      "word": "Confidant",
+      "speaker": "George",
+      "voice_id": "JBFqnCBsd6RMkjVDRZzb",
+      "profile": "M / British / warm",
+      "text": "Confidant.",
+      "file": "audio/raw/words/nouns/n28_confidant.mp3",
+      "duration": 1.0681,
+      "speech_start": 0.0,
+      "speech_end": 0.731,
+      "words": {
+        "confidant": [
+          0.0,
+          0.731
+        ]
+      },
+      "f0_hz": 138.2,
+      "peak_offset": 0.157
+    },
+    {
+      "slug": "n13_companion",
+      "category": "nouns",
+      "word": "Companion",
+      "speaker": "Emmaline",
+      "voice_id": "nDJIICjR9zfJExIFeSCN",
+      "profile": "F / youth British / bright",
+      "text": "Companion.",
+      "file": "audio/raw/words/nouns/n13_companion.mp3",
+      "duration": 0.743,
+      "speech_start": 0.0,
+      "speech_end": 0.627,
+      "words": {
+        "companion": [
+          0.0,
+          0.627
+        ]
+      },
+      "f0_hz": 235.8,
+      "peak_offset": 0.155
+    },
+    {
+      "slug": "n14_friend",
+      "category": "nouns",
+      "word": "Friend",
+      "speaker": "Amy",
+      "voice_id": "bhJUNIXWQQ94l8eI2VUf",
+      "profile": "F / Beijing Mandarin / gentle",
+      "text": "Friend.",
+      "file": "audio/raw/words/nouns/n14_friend.mp3",
+      "duration": 0.6966,
+      "speech_start": 0.0,
+      "speech_end": 0.395,
+      "words": {
+        "friend": [
+          0.0,
+          0.395
+        ]
+      },
+      "f0_hz": 222.7,
+      "peak_offset": 0.135
+    },
+    {
+      "slug": "n15_sister",
+      "category": "nouns",
+      "word": "Sister",
+      "speaker": "Sarah",
+      "voice_id": "EXAVITQu4vr4xnSDxMaL",
+      "profile": "F / American / warm",
+      "text": "Sister.",
+      "file": "audio/raw/words/nouns/n15_sister.mp3",
+      "duration": 0.8824,
+      "speech_start": 0.0,
+      "speech_end": 0.604,
+      "words": {
+        "sister": [
+          0.0,
+          0.604
+        ]
+      },
+      "f0_hz": 202.3,
+      "peak_offset": 0.27
+    },
+    {
+      "slug": "n16_brother",
+      "category": "nouns",
+      "word": "Brother",
+      "speaker": "Brian",
+      "voice_id": "nPczCjzI2devNBz1zQrb",
+      "profile": "M / American / baritone",
+      "text": "Brother.",
+      "file": "audio/raw/words/nouns/n16_brother.mp3",
+      "duration": 0.7895,
+      "speech_start": 0.0,
+      "speech_end": 0.383,
+      "words": {
+        "brother": [
+          0.0,
+          0.383
+        ]
+      },
+      "f0_hz": 96.7,
+      "peak_offset": 0.112
+    },
+    {
+      "slug": "n29_mother",
+      "category": "nouns",
+      "word": "Mother",
+      "speaker": "Sarah",
+      "voice_id": "EXAVITQu4vr4xnSDxMaL",
+      "profile": "F / American / warm",
+      "text": "Mother.",
+      "file": "audio/raw/words/nouns/n29_mother.mp3",
+      "duration": 0.6037,
+      "speech_start": 0.0,
+      "speech_end": 0.372,
+      "words": {
+        "mother": [
+          0.0,
+          0.372
+        ]
+      },
+      "f0_hz": 176.4,
+      "peak_offset": 0.123
+    },
+    {
+      "slug": "n30_father",
+      "category": "nouns",
+      "word": "Father",
+      "speaker": "Bill",
+      "voice_id": "pqHfZKP75CvOlQylNhV4",
+      "profile": "M / American / elder",
+      "text": "Father.",
+      "file": "audio/raw/words/nouns/n30_father.mp3",
+      "duration": 0.743,
+      "speech_start": 0.0,
+      "speech_end": 0.43,
+      "words": {
+        "father": [
+          0.0,
+          0.43
+        ]
+      },
+      "f0_hz": 144.1,
+      "peak_offset": 0.119
+    },
+    {
+      "slug": "n31_child",
+      "category": "nouns",
+      "word": "Child",
+      "speaker": "Emmaline",
+      "voice_id": "nDJIICjR9zfJExIFeSCN",
+      "profile": "F / youth British / bright",
+      "text": "Child.",
+      "file": "audio/raw/words/nouns/n31_child.mp3",
+      "duration": 0.743,
+      "speech_start": 0.0,
+      "speech_end": 0.522,
+      "words": {
+        "child": [
+          0.0,
+          0.522
+        ]
+      },
+      "f0_hz": 256.4,
+      "peak_offset": 0.283
+    },
+    {
+      "slug": "n17_lover",
+      "category": "nouns",
+      "word": "Lover",
+      "speaker": "Lily",
+      "voice_id": "pFZP5JQG7iQjIQuC4Bku",
+      "profile": "F / British / velvety",
+      "text": "Lover.",
+      "file": "audio/raw/words/nouns/n17_lover.mp3",
+      "duration": 0.7895,
+      "speech_start": 0.0,
+      "speech_end": 0.464,
+      "words": {
+        "lover": [
+          0.0,
+          0.464
+        ]
+      },
+      "f0_hz": 183.0,
+      "peak_offset": 0.123
+    },
+    {
+      "slug": "n32_heart",
+      "category": "nouns",
+      "word": "Heart",
+      "speaker": "Ren",
+      "voice_id": "Z7x6vTWwfdHCalSvpKNn",
+      "profile": "M / Japanese / serene deep",
+      "text": "Heart.",
+      "file": "audio/raw/words/nouns/n32_heart.mp3",
+      "duration": 0.7895,
+      "speech_start": 0.0,
+      "speech_end": 0.418,
+      "words": {
+        "heart": [
+          0.0,
+          0.418
+        ]
+      },
+      "f0_hz": 89.6,
+      "peak_offset": 0.186
+    },
+    {
+      "slug": "n18_soul",
+      "category": "nouns",
+      "word": "Soul",
+      "speaker": "George",
+      "voice_id": "JBFqnCBsd6RMkjVDRZzb",
+      "profile": "M / British / warm",
+      "text": "Soul.",
+      "file": "audio/raw/words/nouns/n18_soul.mp3",
+      "duration": 0.743,
+      "speech_start": 0.0,
+      "speech_end": 0.406,
+      "words": {
+        "soul": [
+          0.0,
+          0.406
+        ]
+      },
+      "f0_hz": 166.4,
+      "peak_offset": 0.145
+    }
+  ]
+}
